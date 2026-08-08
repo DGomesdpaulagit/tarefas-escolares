@@ -1,5 +1,6 @@
 import Sidebar from "@/components/Sidebar";
 import Tarefas from "@/pages/Tarefas";
+import Avaliacoes from "@/pages/Avaliacoes";
 import Metricas from "@/pages/Metricas";
 import Arquivos from "@/pages/Arquivos";
 import Configuracoes from "@/pages/Configuracoes";
@@ -21,6 +22,7 @@ import type { DicionarioChave } from "@/lib/i18n";
 const PAGINA_CHAVES: Record<string, DicionarioChave> = {
   "visao-geral": "nav.visaoGeral",
   tarefas: "nav.tarefas",
+  avaliacoes: "nav.avaliacoes",
   disciplinas: "nav.disciplinas",
   metricas: "nav.metricas",
   arquivos: "nav.arquivos",
@@ -32,6 +34,7 @@ const PAGINA_CHAVES: Record<string, DicionarioChave> = {
 const PAGINA_EMOJIS: Record<string, string> = {
   "visao-geral": "🏠",
   tarefas: "📚",
+  avaliacoes: "📝",
   disciplinas: "🎯",
   metricas: "📊",
   arquivos: "📁",
@@ -137,6 +140,7 @@ export default function Home() {
             <VisaoGeral onNavegar={setPagina} onAbrirTarefasFiltradas={navegarComFiltro} />
           )}
           {pagina === "tarefas" && <Tarefas />}
+          {pagina === "avaliacoes" && <Avaliacoes />}
           {pagina === "disciplinas" && <Disciplinas onAbrirTarefasFiltradas={navegarComFiltro} />}
           {pagina === "metricas" && <Metricas />}
           {pagina === "arquivos" && <Arquivos />}

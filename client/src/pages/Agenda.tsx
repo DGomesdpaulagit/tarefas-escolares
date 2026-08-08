@@ -1,4 +1,5 @@
 import { useTarefas } from "@/contexts/TarefasContext";
+import { useAvaliacoes } from "@/contexts/AvaliacoesContext";
 import { useDisciplinas } from "@/contexts/DisciplinasContext";
 import {
   getMateriaColor,
@@ -9,19 +10,24 @@ import {
   labelDiasRestantes,
   diasAteVencimento,
 } from "@/lib/tarefasData";
-import type { Tarefa } from "@/types";
+import type { Avaliacao, Tarefa } from "@/types";
 import { useMemo, useRef, useState } from "react";
 import {
   CalendarDays,
   ChevronLeft,
   ChevronRight,
+  Flag,
   Loader2,
   Plus,
   Sparkles,
 } from "lucide-react";
 import TarefaForm from "@/components/TarefaForm";
+import AvaliacaoForm from "@/components/AvaliacaoForm";
+import CriarNaAgendaModal from "@/components/CriarNaAgendaModal";
 import { useIdioma } from "@/contexts/LanguageContext";
 import { CALENDARIO, type DicionarioChave } from "@/lib/i18n";
+
+const COR_AVALIACAO = "#a78bfa";
 
 // ============================================================
 // Helpers de semana
@@ -68,6 +74,7 @@ type Visao = "semana" | "mes";
 
 export default function Agenda() {
   const { tarefas, carregando } = useTarefas();
+  const { avaliacoes } = useAvaliacoes();
   const { disciplinas } = useDisciplinas();
   const { t, idioma } = useIdioma();
   const { diasCurtos: DIAS_CURTOS, mesesCurtos: MESES_CURTOS, mesesCompletos: MESES_COMPLETOS } = CALENDARIO[idioma];
@@ -87,6 +94,7 @@ export default function Agenda() {
     return d;
   });
   const [editando, setEditando] = useState<Tarefa | null>(null);
+  const [editandoAvaliacao, setEditandoAvaliacao] = useState<Avaliacao | null>(null);
   const [criandoData, setCriandoData] = useState<string | null>(null);
   const [diaSelecionadoMes, setDiaSelecionadoMes] = useState<string | null>(null);
 
@@ -111,6 +119,18 @@ export default function Agenda() {
     }
     return map;
   }, [tarefas]);
+
+  // Avaliações por dia — mesma lógica de agrupamento, cor própria (violeta)
+  // pra se distinguir das tarefas amber tanto na semana quanto no mês.
+  const avaliacoesPorDia = useMemo(() => {
+    const map: Record<string, Avaliacao[]> = {};
+    for (const a of avaliacoes) {
+      const data = parseDueDateLocal(a.data);
+      const k = ymd(data);
+      (map[k] ??= []).push(a);
+    }
+    return map;
+  }, [avaliacoes]);
 
   // Disciplinas indexadas por nome para lookup rápido
   const disciplinaPorNome = useMemo(() => {
@@ -258,6 +278,7 @@ export default function Agenda() {
               const key = ymd(dia);
               const isHoje = dia.getTime() === hoje.getTime();
               const tarefasDia = tarefasPorDia[key] ?? [];
+              const avaliacoesDia = avaliacoesPorDia[key] ?? [];
               return (
                 <DiaColuna
                   key={key}
@@ -265,9 +286,12 @@ export default function Agenda() {
                   ymdKey={key}
                   isHoje={isHoje}
                   tarefas={tarefasDia}
+                  avaliacoes={avaliacoesDia}
                   corDaTarefa={corDaTarefa}
                   emojiDaTarefa={emojiDaTarefa}
+                  emojiDaAvaliacao={(a) => disciplinaPorNome[a.subject_name]?.emoji ?? getMateriaEmoji(a.subject_name)}
                   onClicarTarefa={(tarefa) => setEditando(tarefa)}
+                  onClicarAvaliacao={(a) => setEditandoAvaliacao(a)}
                   onCriarRapido={(data) => setCriandoData(data)}
                   diasCurtos={DIAS_CURTOS}
                   t={t}
@@ -286,11 +310,14 @@ export default function Agenda() {
           mesAtual={mesAtual}
           hoje={hoje}
           tarefasPorDia={tarefasPorDia}
+          avaliacoesPorDia={avaliacoesPorDia}
           corDaTarefa={corDaTarefa}
           emojiDaTarefa={emojiDaTarefa}
+          emojiDaAvaliacao={(a) => disciplinaPorNome[a.subject_name]?.emoji ?? getMateriaEmoji(a.subject_name)}
           diaSelecionado={diaSelecionadoMes}
           onSelecionarDia={setDiaSelecionadoMes}
           onClicarTarefa={(tarefa) => setEditando(tarefa)}
+          onClicarAvaliacao={(a) => setEditandoAvaliacao(a)}
           onCriarRapido={(data) => setCriandoData(data)}
           diasCurtos={DIAS_CURTOS}
           mesesCurtos={MESES_CURTOS}
@@ -299,8 +326,11 @@ export default function Agenda() {
       )}
 
       {editando && <TarefaForm tarefa={editando} onClose={() => setEditando(null)} />}
+      {editandoAvaliacao && (
+        <AvaliacaoForm avaliacao={editandoAvaliacao} onClose={() => setEditandoAvaliacao(null)} />
+      )}
       {criandoData && (
-        <TarefaForm initialDueDate={criandoData} onClose={() => setCriandoData(null)} />
+        <CriarNaAgendaModal data={criandoData} onClose={() => setCriandoData(null)} />
       )}
     </div>
   );
@@ -315,9 +345,12 @@ interface DiaColunaProps {
   ymdKey: string;
   isHoje: boolean;
   tarefas: Tarefa[];
+  avaliacoes: Avaliacao[];
   corDaTarefa: (t: Tarefa) => string;
   emojiDaTarefa: (t: Tarefa) => string;
+  emojiDaAvaliacao: (a: Avaliacao) => string;
   onClicarTarefa: (t: Tarefa) => void;
+  onClicarAvaliacao: (a: Avaliacao) => void;
   onCriarRapido: (data: string) => void;
   diasCurtos: string[];
   t: (chave: DicionarioChave) => string;
@@ -328,20 +361,26 @@ function DiaColuna({
   ymdKey,
   isHoje,
   tarefas,
+  avaliacoes,
   corDaTarefa,
   emojiDaTarefa,
+  emojiDaAvaliacao,
   onClicarTarefa,
+  onClicarAvaliacao,
   onCriarRapido,
   diasCurtos,
   t,
 }: DiaColunaProps) {
   // Long-press na coluna inteira — funciona mesmo em dias com tarefas
   const longPress = useLongPress(() => onCriarRapido(ymdKey), 450);
+  const temAvaliacao = avaliacoes.length > 0;
 
   return (
     <div
       className={`flex flex-col rounded-2xl border transition-all overflow-hidden min-h-[260px] sm:min-h-[420px] touch-none select-none ${
-        isHoje
+        temAvaliacao
+          ? "border-violet-400/60 bg-violet-500/5"
+          : isHoje
           ? "border-amber-500/60 bg-amber-500/5"
           : "border-white/8 bg-[var(--bg-card)] hover:border-white/15"
       }`}
@@ -351,19 +390,20 @@ function DiaColuna({
       {/* Cabeçalho do dia */}
       <div
         className={`flex flex-col items-center pt-2 pb-1.5 ${
-          isHoje ? "bg-amber-500/10" : "bg-white/2"
+          temAvaliacao ? "bg-violet-500/10" : isHoje ? "bg-amber-500/10" : "bg-white/2"
         }`}
       >
         <span
-          className={`text-[10px] uppercase tracking-wider font-semibold ${
-            isHoje ? "text-amber-500" : "text-slate-500"
+          className={`text-[10px] uppercase tracking-wider font-semibold flex items-center gap-1 ${
+            temAvaliacao ? "text-violet-400" : isHoje ? "text-amber-500" : "text-slate-500"
           }`}
         >
+          {temAvaliacao && <Flag size={9} aria-hidden="true" />}
           {diasCurtos[dia.getDay()]}
         </span>
         <span
           className={`text-base sm:text-lg font-bold leading-none mt-0.5 font-['Space_Grotesk'] ${
-            isHoje ? "text-amber-500" : "text-slate-900 dark:text-white"
+            temAvaliacao ? "text-violet-400" : isHoje ? "text-amber-500" : "text-slate-900 dark:text-white"
           }`}
         >
           {dia.getDate()}
@@ -373,9 +413,17 @@ function DiaColuna({
         )}
       </div>
 
-      {/* Lista de tarefas */}
+      {/* Lista de avaliações + tarefas */}
       <div className="flex-1 px-1 sm:px-1.5 py-1.5 space-y-1 overflow-y-auto flex flex-col">
-        {tarefas.length === 0 ? (
+        {avaliacoes.map((a) => (
+          <AvaliacaoMiniCard
+            key={a.id}
+            avaliacao={a}
+            emoji={emojiDaAvaliacao(a)}
+            onClick={() => onClicarAvaliacao(a)}
+          />
+        ))}
+        {tarefas.length === 0 && avaliacoes.length === 0 ? (
           <button
             onClick={(e) => {
               e.stopPropagation();
@@ -415,6 +463,45 @@ function DiaColuna({
         )}
       </div>
     </div>
+  );
+}
+
+// ============================================================
+// Mini card de avaliação (cor própria, violeta, pra não se confundir com tarefas)
+// ============================================================
+
+function AvaliacaoMiniCard({
+  avaliacao,
+  emoji,
+  onClick,
+}: {
+  avaliacao: Avaliacao;
+  emoji: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+      className="w-full text-left rounded-lg p-1.5 sm:p-2 border transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-violet-500"
+      style={{ backgroundColor: `${COR_AVALIACAO}14`, borderColor: `${COR_AVALIACAO}45` }}
+      aria-label={`${avaliacao.titulo} — ${avaliacao.subject_name}`}
+      title={avaliacao.titulo}
+    >
+      <div className="flex items-start gap-1 sm:gap-1.5">
+        <Flag size={12} className="shrink-0 mt-0.5" style={{ color: COR_AVALIACAO }} aria-hidden="true" />
+        <div className="flex-1 min-w-0">
+          <p className="text-[10px] sm:text-xs font-medium leading-tight line-clamp-2 text-slate-900 dark:text-slate-100">
+            {emoji} {avaliacao.titulo}
+          </p>
+          <p className="text-[8px] sm:text-[9px] truncate font-medium mt-0.5" style={{ color: COR_AVALIACAO }}>
+            {avaliacao.subject_name}{avaliacao.conceito ? ` · ${avaliacao.conceito}` : ""}
+          </p>
+        </div>
+      </div>
+    </button>
   );
 }
 
@@ -507,11 +594,14 @@ interface VisaoMensalProps {
   mesAtual: Date;
   hoje: Date;
   tarefasPorDia: Record<string, Tarefa[]>;
+  avaliacoesPorDia: Record<string, Avaliacao[]>;
   corDaTarefa: (t: Tarefa) => string;
   emojiDaTarefa: (t: Tarefa) => string;
+  emojiDaAvaliacao: (a: Avaliacao) => string;
   diaSelecionado: string | null;
   onSelecionarDia: (k: string | null) => void;
   onClicarTarefa: (t: Tarefa) => void;
+  onClicarAvaliacao: (a: Avaliacao) => void;
   onCriarRapido: (data: string) => void;
   diasCurtos: string[];
   mesesCurtos: string[];
@@ -522,11 +612,14 @@ function VisaoMensal({
   mesAtual,
   hoje,
   tarefasPorDia,
+  avaliacoesPorDia,
   corDaTarefa,
   emojiDaTarefa,
+  emojiDaAvaliacao,
   diaSelecionado,
   onSelecionarDia,
   onClicarTarefa,
+  onClicarAvaliacao,
   onCriarRapido,
   diasCurtos,
   mesesCurtos,
@@ -539,6 +632,9 @@ function VisaoMensal({
 
   const tarefasDoDiaSelecionado = diaSelecionado
     ? (tarefasPorDia[diaSelecionado] ?? [])
+    : [];
+  const avaliacoesDoDiaSelecionado = diaSelecionado
+    ? (avaliacoesPorDia[diaSelecionado] ?? [])
     : [];
   const diaSelecionadoData = diaSelecionado ? parseDueDateLocal(diaSelecionado) : null;
 
@@ -565,6 +661,7 @@ function VisaoMensal({
             dataObj.setHours(0, 0, 0, 0);
             const k = ymd(dataObj);
             const tarefasDia = tarefasPorDia[k] ?? [];
+            const avaliacoesDia = avaliacoesPorDia[k] ?? [];
             const isHoje = dataObj.getTime() === hoje.getTime();
             const selecionado = diaSelecionado === k;
             const temExpirada = tarefasDia.some((t) => getStatusEfetivo(t) === "Passou do Prazo");
@@ -575,6 +672,7 @@ function VisaoMensal({
                 ymdKey={k}
                 dia={dia}
                 tarefas={tarefasDia}
+                avaliacoes={avaliacoesDia}
                 isHoje={isHoje}
                 selecionado={selecionado}
                 temExpirada={temExpirada}
@@ -621,12 +719,20 @@ function VisaoMensal({
               )}
             </div>
 
-            {tarefasDoDiaSelecionado.length === 0 ? (
+            {tarefasDoDiaSelecionado.length === 0 && avaliacoesDoDiaSelecionado.length === 0 ? (
               <p className="text-slate-500 text-sm text-center py-8">
                 {t("agenda.semTarefasDia")}
               </p>
             ) : (
               <div className="space-y-2">
+                {avaliacoesDoDiaSelecionado.map((a) => (
+                  <AvaliacaoMiniCard
+                    key={a.id}
+                    avaliacao={a}
+                    emoji={emojiDaAvaliacao(a)}
+                    onClick={() => onClicarAvaliacao(a)}
+                  />
+                ))}
                 {tarefasDoDiaSelecionado.map((tarefa) => (
                   <MiniCard
                     key={tarefa.id}
@@ -659,6 +765,7 @@ interface CelulaMesProps {
   ymdKey: string;
   dia: number;
   tarefas: Tarefa[];
+  avaliacoes: Avaliacao[];
   isHoje: boolean;
   selecionado: boolean;
   temExpirada: boolean;
@@ -671,6 +778,7 @@ interface CelulaMesProps {
 function CelulaMes({
   dia,
   tarefas,
+  avaliacoes,
   isHoje,
   selecionado,
   temExpirada,
@@ -680,25 +788,34 @@ function CelulaMes({
   onLongPress,
 }: CelulaMesProps) {
   const longPress = useLongPress(onLongPress, 450);
+  const temAvaliacao = avaliacoes.length > 0;
 
   return (
     <button
       onClick={onClick}
       {...longPress}
       className={`relative aspect-square flex flex-col items-center pt-1.5 rounded-lg text-sm transition-all touch-none select-none focus:outline-none focus:ring-2 focus:ring-amber-500 ${
-        isHoje ? "ring-2 ring-amber-500/70" : ""
+        temAvaliacao ? "ring-2 ring-violet-400/70" : isHoje ? "ring-2 ring-amber-500/70" : ""
       } ${
         selecionado
           ? "bg-amber-500/20"
-          : tarefas.length > 0
+          : tarefas.length > 0 || temAvaliacao
           ? "hover:bg-white/10 bg-white/3"
           : "hover:bg-white/5"
       }`}
-      title="Toque para ver tarefas, segure para criar"
+      title="Toque para ver tarefas e avaliações, segure para criar tarefa"
     >
+      {temAvaliacao && (
+        <Flag
+          size={9}
+          className="absolute top-0.5 left-0.5"
+          style={{ color: COR_AVALIACAO }}
+          aria-hidden="true"
+        />
+      )}
       <span
         className={`text-xs font-semibold ${
-          isHoje ? "text-amber-500" : selecionado ? "text-amber-400" : "text-slate-700 dark:text-slate-300"
+          temAvaliacao ? "text-violet-400" : isHoje ? "text-amber-500" : selecionado ? "text-amber-400" : "text-slate-700 dark:text-slate-300"
         }`}
       >
         {dia}

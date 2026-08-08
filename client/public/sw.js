@@ -1,11 +1,81 @@
 // Service Worker — Tarefas Escolares
-// Responsável por: receber push notifications, exibir alertas e tratar cliques.
-// Versão: 2 (Sessão 024)
+// Responsável por: receber push notifications, exibir alertas, tratar cliques
+// e cachear o app shell + assets estáticos para uso offline (PWA).
+// Versão: 3 (Sessão 037 — offline)
 
-const SW_VERSION = "v2-2026-05-28";
+const SW_VERSION = "v3-2026-08-08";
+const SHELL_CACHE = `shell-${SW_VERSION}`;
+const RUNTIME_CACHE = `runtime-${SW_VERSION}`;
 
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+const SHELL_URLS = [
+  "/",
+  "/manifest.webmanifest",
+  "/favicon-16x16.png",
+  "/favicon-32x32.png",
+  "/android-chrome-192x192.png",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_URLS)).catch(() => {}),
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== SHELL_CACHE && key !== RUNTIME_CACHE)
+            .map((key) => caches.delete(key)),
+        ),
+      )
+      .then(() => self.clients.claim()),
+  );
+});
+
+// ----------------------------------------------------------------------
+// Offline: shell (navegação) fica network-first com fallback pro cache;
+// assets estáticos (JS/CSS/ícones) ficam stale-while-revalidate.
+// Chamadas pra fora da origem (Supabase, etc.) não são interceptadas —
+// sem cache de dados aqui, só o suficiente pro app abrir sem tela branca.
+// ----------------------------------------------------------------------
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          caches.open(SHELL_CACHE).then((cache) => cache.put("/", response.clone()));
+          return response;
+        })
+        .catch(() => caches.match("/")),
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      const fetchPromise = fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, response.clone()));
+          }
+          return response;
+        })
+        .catch(() => cached);
+      return cached || fetchPromise;
+    }),
+  );
+});
 
 // ----------------------------------------------------------------------
 // Recebe push do servidor (Supabase Edge Function) ou direto do app

@@ -8,6 +8,21 @@ Versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Adicionado (Etapa 20 / Sessão 037 — 2026-08-08) — PWA offline, módulo Avaliações, reestruturação da Sidebar
+Usuário pediu, na mesma conversa: (1) modo offline via PWA; (2) planejamento e depois implementação de um módulo de "Avaliações" (agendamento de provas com conceito, conectado à Mesada); (3) reestruturação da sidebar (rolagem interna, remoção dos filtros duplicados).
+
+**PWA offline** — `sw.js` (v3) ganhou precache do app shell (`/`, manifest, ícones) e cache runtime (stale-while-revalidate) pra funcionar sem internet. Não inclui fila de escrita offline (criar/editar tarefa sem conexão e sincronizar depois) — fora de escopo por enquanto.
+
+**Sidebar** — resumo + navegação + filtros passaram a dividir uma única área com rolagem interna (antes só os filtros rolavam, resumo e navegação podiam ficar inacessíveis em telas baixas). Depois, por pedido do usuário, os blocos "Filtrar por Status" e "Por Disciplina" foram removidos de vez — já existem (e são mais completos) na própria página Tarefas.
+
+**Módulo Avaliações** (novo, não existia antes):
+- Migration `013_avaliacoes.sql`: tabela `avaliacoes` (título, disciplina, data, conceito opcional MB/B/R/I, observação), RLS já otimizada com `(select auth.uid())`
+- Página própria `/avaliacoes` (seções Próximas/Passadas, badge de conceito ou "Sem nota"), modal de criar/editar
+- **Sincronizado com a Mesada**: ao lançar conceito numa avaliação cuja disciplina também é monitorada na Mesada, o app chama o mesmo `MesadaContext.lancarNota()` usado lá — reaproveita o cálculo de valor e o limite de MB por período em vez de duplicar a lógica
+- Integrado à Agenda: avaliações aparecem em violeta (cor própria, distinta do âmbar das tarefas), com contorno + bandeira nos dias do mês; dá pra criar avaliação direto pela Agenda via um seletor Tarefa/Avaliação ao clicar em "+" ou segurar um dia
+- Bloco "Próximas avaliações" na Visão Geral
+- Item "Avaliações" na sidebar, entre Tarefas e Disciplinas; textos traduzidos em pt-BR/en/es
+
 ### Adicionado (Etapa 19 / Sessão 036 — 2026-07-27) — Painel completo do responsável (v4.1) + correção do e-mail de cadastro + tutorial atualizado
 Usuário reportou erro ao cadastrar e-mail do responsável, pediu para adicionar o recurso ao tutorial, e pediu acesso completo (tarefas, desempenho, mesada) ao invés de só o resumo mensal por e-mail.
 

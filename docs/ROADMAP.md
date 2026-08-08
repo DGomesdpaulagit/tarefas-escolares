@@ -1,5 +1,14 @@
 # Roadmap — Tarefas Escolares
 
+## "Tarefas Escolares 5.0" (versão geral do app) — em andamento (Etapa 20, iniciada Sessão 037, 2026-08-08)
+
+Planejamento pedido pelo usuário no início da Etapa 20: PWA offline, módulo de Avaliações (agendamento de provas conectado à Mesada) e reestruturação da sidebar. Rebatização do app (sair do nome "Tarefas Escolares" para algo mais amplo, voltado a estudantes em geral) fica para depois de tudo isso pronto — só a intenção está registrada, sem nome definido ainda.
+
+- [x] **Modo offline (PWA)** — Sessão 037. `sw.js` v3 com precache do shell + cache runtime. Sem fila de escrita offline.
+- [x] **Reestruturação da Sidebar** — Sessão 037. Rolagem interna; filtros de status/disciplina removidos (duplicados da página Tarefas).
+- [x] **Módulo Avaliações** — Sessão 037. Agendamento de provas com conceito (MB/B/R/I), sincronizado com a Mesada, integrado à Agenda (cor violeta, criação direta) e à Visão Geral.
+- [ ] **Renomear o app** — decisão futura, sem nome definido.
+
 ## v4.0 — ✅ IMPLEMENTADA (Sessão 030, 2026-07-24)
 
 Banco, 4 Edge Functions, agendamento no pg_cron (`0 11 25 * *`) e todo o frontend estão no ar. **Falta só a `RESEND_API_KEY`**, que só o usuário pode gerar e configurar como secret no painel do Supabase — sem ela o envio falha e o log registra o motivo; todo o resto do fluxo já foi verificado rodando.
@@ -36,7 +45,7 @@ Usuário tira uma foto/print do quadro de avisos, agenda escolar em papel ou men
 ### Outras melhorias candidatas para v5
 
 - [ ] **Resumo semanal automático** — notificação/email no domingo à noite com o que vem pela frente na semana
-- [ ] **Modo offline (PWA completo)** — cache de tarefas via Service Worker para uso sem internet, sincronizando quando a conexão voltar
+- [x] **Modo offline (PWA)** — implementado na Sessão 037 (ver seção "Tarefas Escolares 5.0" no topo). Cache do app shell, sem fila de escrita/sincronização ainda.
 - [ ] **Exportar Agenda para o calendário do celular** — gerar arquivo `.ics` a partir das tarefas com prazo, importável no Google Calendar/Apple Calendar
 - [ ] **Widget de tarefas do dia** — versão simplificada da Visão Geral pensada para tela de bloqueio/widget do celular (PWA installable já existe; isso é sobre um recorte de dados mais enxuto)
 - [ ] **Compartilhamento de tarefa avulsa** — gerar link de leitura (sem exigir login) para um responsável acompanhar uma tarefa específica, sem abrir mão de RLS no resto do app

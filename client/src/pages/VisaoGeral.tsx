@@ -1,5 +1,6 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { useTarefas } from "@/contexts/TarefasContext";
+import { useAvaliacoes } from "@/contexts/AvaliacoesContext";
 import { useDisciplinas } from "@/contexts/DisciplinasContext";
 import { useIdioma } from "@/contexts/LanguageContext";
 import { profileService } from "@/services/profileService";
@@ -12,13 +13,14 @@ import {
   labelDiasRestantes,
   parseDueDateLocal,
 } from "@/lib/tarefasData";
-import type { Tarefa } from "@/types";
+import type { Avaliacao, Tarefa } from "@/types";
 import { useEffect, useMemo, useState } from "react";
 import {
   CalendarDays,
   CheckCircle2,
   ChevronRight,
   Clock,
+  Flag,
   Flame,
   Plus,
   Sparkles,
@@ -27,7 +29,11 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TarefaForm from "@/components/TarefaForm";
+import AvaliacaoForm from "@/components/AvaliacaoForm";
 import NovaTarefaModal from "@/components/NovaTarefaModal";
+
+const COR_AVALIACAO = "#a78bfa";
+const CONCEITO_COR: Record<string, string> = { MB: "#10b981", B: "#3b82f6", R: "#f59e0b", I: "#ef4444" };
 
 interface VisaoGeralProps {
   onNavegar?: (pagina: string) => void;
@@ -37,12 +43,14 @@ interface VisaoGeralProps {
 export default function VisaoGeral({ onNavegar, onAbrirTarefasFiltradas }: VisaoGeralProps) {
   const { user } = useAuth();
   const { tarefas, carregando } = useTarefas();
+  const { avaliacoes } = useAvaliacoes();
   const { disciplinas } = useDisciplinas();
   const { t } = useIdioma();
 
   const [nome, setNome] = useState<string>("");
   const [criando, setCriando] = useState(false);
   const [editando, setEditando] = useState<Tarefa | null>(null);
+  const [editandoAvaliacao, setEditandoAvaliacao] = useState<Avaliacao | null>(null);
 
   useEffect(() => {
     if (!user) return;
@@ -108,6 +116,15 @@ export default function VisaoGeral({ onNavegar, onAbrirTarefasFiltradas }: Visao
       .sort((a, b) => (b.due_date ?? "").localeCompare(a.due_date ?? ""))
       .slice(0, 5);
   }, [tarefas]);
+
+  // ---- Próximas avaliações (top 5, hoje em diante) ----
+  const proximasAvaliacoes = useMemo(() => {
+    const hojeStr = new Date().toISOString().slice(0, 10);
+    return avaliacoes
+      .filter((a) => a.data >= hojeStr)
+      .sort((a, b) => a.data.localeCompare(b.data))
+      .slice(0, 5);
+  }, [avaliacoes]);
 
   // ---- Contagem por disciplina ----
   const disciplinasResumo = useMemo(() => {
@@ -248,6 +265,39 @@ export default function VisaoGeral({ onNavegar, onAbrirTarefasFiltradas }: Visao
             )}
           </SecaoCard>
 
+          {/* Próximas avaliações */}
+          <SecaoCard
+            titulo={t("visaoGeral.proximasAvaliacoes")}
+            icon={<Flag size={14} />}
+            iconColor={COR_AVALIACAO}
+            className="lg:col-span-3"
+            acao={
+              <button
+                onClick={() => onNavegar?.("avaliacoes")}
+                className="text-xs hover:opacity-80 flex items-center gap-1"
+                style={{ color: COR_AVALIACAO }}
+              >
+                {t("visaoGeral.verTodas")} <ChevronRight size={12} />
+              </button>
+            }
+          >
+            {proximasAvaliacoes.length === 0 ? (
+              <EmptyMini texto={t("visaoGeral.semAvaliacoesProximas")} />
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                {proximasAvaliacoes.map((a) => (
+                  <LinhaAvaliacao
+                    key={a.id}
+                    avaliacao={a}
+                    cor={corDaTarefa({ subject_name: a.subject_name } as Tarefa)}
+                    emoji={emojiDaTarefa({ subject_name: a.subject_name } as Tarefa)}
+                    onClick={() => setEditandoAvaliacao(a)}
+                  />
+                ))}
+              </div>
+            )}
+          </SecaoCard>
+
           {/* Disciplinas */}
           <SecaoCard
             titulo={t("visaoGeral.suasDisciplinas")}
@@ -298,6 +348,9 @@ export default function VisaoGeral({ onNavegar, onAbrirTarefasFiltradas }: Visao
 
       {criando && <NovaTarefaModal onClose={() => setCriando(false)} />}
       {editando && <TarefaForm tarefa={editando} onClose={() => setEditando(null)} />}
+      {editandoAvaliacao && (
+        <AvaliacaoForm avaliacao={editandoAvaliacao} onClose={() => setEditandoAvaliacao(null)} />
+      )}
     </div>
   );
 }
@@ -603,6 +656,60 @@ function LinhaTarefa({
         style={{ backgroundColor: getStatusColor(eff) }}
         aria-hidden="true"
       />
+    </button>
+  );
+}
+
+// ============================================================
+// Linha de avaliação (próximas avaliações)
+// ============================================================
+
+function LinhaAvaliacao({
+  avaliacao,
+  cor,
+  emoji,
+  onClick,
+}: {
+  avaliacao: Avaliacao;
+  cor: string;
+  emoji: string;
+  onClick: () => void;
+}) {
+  const { t, idioma } = useIdioma();
+  const d = parseDueDateLocal(avaliacao.data);
+  const dataLabel = d.toLocaleDateString(idioma, { day: "2-digit", month: "short" });
+
+  return (
+    <button
+      onClick={onClick}
+      className="w-full flex items-center gap-3 p-2.5 rounded-xl border border-white/8 hover:border-white/20 bg-white/2 transition-all text-left hover:scale-[1.01] focus:outline-none focus:ring-2 focus:ring-violet-500"
+    >
+      <div
+        className="w-9 h-9 rounded-lg flex items-center justify-center text-lg flex-shrink-0"
+        style={{ backgroundColor: `${cor}25`, border: `1px solid ${cor}50` }}
+      >
+        {emoji}
+      </div>
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-medium truncate text-slate-900 dark:text-slate-100">{avaliacao.titulo}</p>
+        <div className="flex items-center gap-1.5 mt-0.5">
+          <span className="text-[11px] font-medium" style={{ color: cor }}>{avaliacao.subject_name}</span>
+          <span className="text-slate-600">·</span>
+          <span className="text-[11px] font-medium text-slate-500">{dataLabel}</span>
+        </div>
+      </div>
+      {avaliacao.conceito ? (
+        <span
+          className="text-[11px] font-bold px-1.5 py-0.5 rounded flex-shrink-0"
+          style={{ backgroundColor: `${CONCEITO_COR[avaliacao.conceito]}1f`, color: CONCEITO_COR[avaliacao.conceito] }}
+        >
+          {avaliacao.conceito}
+        </span>
+      ) : (
+        <span className="text-[9px] text-slate-500 border border-white/10 px-1.5 py-0.5 rounded flex-shrink-0">
+          {t("avaliacoes.semNota")}
+        </span>
+      )}
     </button>
   );
 }

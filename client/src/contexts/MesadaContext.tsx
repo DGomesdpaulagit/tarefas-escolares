@@ -35,7 +35,7 @@ interface MesadaContextValue {
   progressoPercentual: number;
 }
 
-const MesadaContext = createContext<MesadaContextValue | null>(null);
+export const MesadaContext = createContext<MesadaContextValue | null>(null);
 
 function valorBaseConceito(config: MesadaConfig, conceito: Conceito): number {
   switch (conceito) {

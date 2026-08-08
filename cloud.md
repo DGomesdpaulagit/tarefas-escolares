@@ -12,22 +12,34 @@ Lido automaticamente no início de cada nova conversa.
 
 ---
 
-## ETAPA ATUAL: Etapa 19 - v5.0 (imagem/áudio) + auditoria geral + v4.1 (painel do responsável)
-## SESSÃO ATUAL: [Sessão 036] - Painel completo do responsável + correção do e-mail + tutorial + itens da auditoria ✅ CONCLUÍDA
+## ETAPA ATUAL: Etapa 20 - "Tarefas Escolares 5.0" (PWA offline + Avaliações + sidebar)
+## SESSÃO ATUAL: [Sessão 037] - PWA offline, módulo Avaliações conectado à Mesada, sidebar reestruturada ✅ CONCLUÍDA
 
 ---
 
-## ⚠️ AVISO PARA A PRÓXIMA CONVERSA (Etapa 20) — LER PRIMEIRO
+## [Etapa 20 / Sessão 037] - PWA offline + módulo Avaliações + sidebar reestruturada
+**Data:** 2026-08-08
+**Branch:** `main`
+**Status:** ✅ Concluída
 
-O usuário avisou (fim da Etapa 19, contexto perto do limite) que vai abrir uma nova conversa e quer, logo de cara, um relatório completo de:
-1. **O que está pronto hoje** — resumir a partir das seções abaixo (v2.1.0 base, Mesada, i18n, v4.0 relatório, v4.1 painel do responsável, v5.0 foto/áudio, auditoria geral)
-2. **Próximos passos planejados** — hoje não há nenhum item pendente obrigatório (ver "Próximo passo" da Sessão 036)
+### O que foi pedido
+No início da Etapa 20, respondido o relatório de status pendente da Etapa 19, o usuário trouxe o escopo do "Tarefas Escolares 5.0": modo offline (PWA), um recurso de agendamento de provas com nota conectado à Mesada, e reclamou que a sidebar estava sobrecarregada — pediu pra conversar sobre o design antes de codar.
 
-**Depois do relatório, o usuário quer começar a planejar o "Tarefas Escolares 5.0".**
+### Planejamento visual (antes de codar)
+Dois mockups interativos mostrados na conversa (não no app) pra alinhar a sidebar: o primeiro exagerou o "hoje" e foi corrigido pelo usuário — a sidebar já estava enxuta, o problema real era altura de tela curta (barra de tarefas do Windows) cortando os itens de baixo. Segundo mockup: sidebar existente + rolagem interna. Usuário confirmou essa era a direção certa.
 
-**Atenção a uma possível confusão de nomes:** já existe uma "v5.0" **interna** do projeto — a de importação de tarefas por foto/áudio via IA (Gemini), já implementada e no ar (ver `docs/V5_ESPECIFICACAO_IMPORTACAO_POR_IMAGEM.md`). O "Tarefas Escolares 5.0" que o usuário mencionou agora soa como a **versão geral do app** (hoje `2.1.0` no `package.json`) ganhando um salto de versão com "algumas inovações" — ele disse literalmente "quero algumas inovações, então criar o tarefas escolares cinco ponto zero numa próxima conversa", sem especificar quais inovações. **Ele não disse ainda o que quer mudar/adicionar.**
+### Implementado
+- **Sidebar:** rolagem interna (resumo + navegação + filtros num único container `overflow-y-auto`, cabeçalho fixo fora). Depois, por pedido explícito, os blocos "Filtrar por Status" e "Por Disciplina" foram removidos — já existem, mais completos, dentro da página Tarefas (filtro de status/prioridade/disciplina/ordenação).
+- **PWA offline:** `sw.js` (v3) ganhou precache do app shell (`/`, manifest, ícones) e cache runtime stale-while-revalidate. Verificado no navegador (SW registra, cache popula um fetch real). Não inclui fila de escrita offline — fora de escopo por ora.
+- **Módulo Avaliações (novo):** migration `013_avaliacoes` (título, disciplina, data, conceito opcional MB/B/R/I, RLS já com `(select auth.uid())`), página `/avaliacoes`, modal de criar/editar. **Sincronizado com a Mesada de verdade:** ao lançar conceito numa avaliação cuja disciplina também é `mesada_materia`, o código chama o mesmo `MesadaContext.lancarNota()` da Mesada — reaproveita cálculo de valor e limite de MB por período em vez de duplicar a lógica (risco de gerar valor errado). Integrado à Agenda (cor violeta própria, contorno + bandeira nos dias do mês, criação direta via seletor Tarefa/Avaliação). Bloco "Próximas avaliações" na Visão Geral. Item de navegação na sidebar. Textos traduzidos em pt-BR/en/es.
 
-**Ação obrigatória no início da Etapa 20:** depois do relatório de status, perguntar ao usuário quais inovações ele tem em mente para essa v5.0 geral — não presumir nem sugerir escopo sozinho antes de ouvir o que ele quer. Ele mesmo disse "faz tempo que eu não mexo nele", sugerindo que pode trazer ideias novas seguidas de fora do roadmap atual (`docs/ROADMAP.md`), que hoje só lista: resumo semanal automático, PWA offline completo, exportar Agenda pra `.ics`, widget de tarefas do dia, compartilhamento de tarefa avulsa via link — nenhum desses foi pedido explicitamente ainda, são só candidatos antigos.
+### Verificação feita
+- `npm run build` — 0 erros TS, em cada etapa (sidebar, PWA, Avaliações, Visão Geral, Agenda, criação pela Agenda)
+- Usuário testou em produção local: criou uma avaliação real (confirmou que antes de ter o bloco na Visão Geral, ela realmente não aparecia em lugar nenhum — bug esperado, corrigido na mesma sessão), confirmou a rolagem da sidebar
+- Não foi possível testar offline "de verdade" (sem toggle de rede nas ferramentas de navegador disponíveis) nem visualizar a Agenda/sidebar autenticadas por print (login está fora do que a IA pode fazer sozinha)
+
+### Próximo passo
+Nenhum obrigatório. Candidatos pro resto do "Tarefas Escolares 5.0": renomear o app (usuário só registrou a intenção, sem nome definido) e os itens antigos do `docs/ROADMAP.md` (resumo semanal, exportar `.ics`, widget de tarefas do dia, compartilhamento de tarefa avulsa).
 
 ---
 

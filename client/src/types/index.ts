@@ -115,6 +115,19 @@ export interface MesadaNota {
   updated_at: string;
 }
 
+export interface Avaliacao {
+  id: string;
+  user_id: string;
+  titulo: string;
+  subject_id: string | null;
+  subject_name: string;
+  data: string;
+  conceito: Conceito | null;
+  observacao: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface ArquivoImportado {
   id: string;
   user_id: string;

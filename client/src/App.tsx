@@ -7,6 +7,7 @@ import { ThemeProvider, useTheme } from "./contexts/ThemeContext";
 import { LanguageProvider, useIdioma } from "./contexts/LanguageContext";
 import { ehIdiomaValido } from "@/lib/i18n";
 import { TarefasProvider } from "./contexts/TarefasContext";
+import { AvaliacoesProvider } from "./contexts/AvaliacoesContext";
 import { DisciplinasProvider, useDisciplinas } from "./contexts/DisciplinasContext";
 import { ArquivosProvider } from "./contexts/ArquivosContext";
 import { MesadaProvider } from "./contexts/MesadaContext";
@@ -70,14 +71,16 @@ function Router() {
         <ArquivosProvider>
           <DisciplinasProvider>
             <TarefasProvider>
-              {MESADA_MODULE_ENABLED ? (
-                <MesadaProvider>
-                  <MesadaNotificationChecker />
-                  {conteudo}
-                </MesadaProvider>
-              ) : (
-                conteudo
-              )}
+              <AvaliacoesProvider>
+                {MESADA_MODULE_ENABLED ? (
+                  <MesadaProvider>
+                    <MesadaNotificationChecker />
+                    {conteudo}
+                  </MesadaProvider>
+                ) : (
+                  conteudo
+                )}
+              </AvaliacoesProvider>
             </TarefasProvider>
           </DisciplinasProvider>
         </ArquivosProvider>
