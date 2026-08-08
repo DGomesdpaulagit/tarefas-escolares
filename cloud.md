@@ -15,6 +15,22 @@ Lido automaticamente no início de cada nova conversa.
 ## ETAPA ATUAL: Etapa 19 - v5.0 (imagem/áudio) + auditoria geral + v4.1 (painel do responsável)
 ## SESSÃO ATUAL: [Sessão 036] - Painel completo do responsável + correção do e-mail + tutorial + itens da auditoria ✅ CONCLUÍDA
 
+---
+
+## ⚠️ AVISO PARA A PRÓXIMA CONVERSA (Etapa 20) — LER PRIMEIRO
+
+O usuário avisou (fim da Etapa 19, contexto perto do limite) que vai abrir uma nova conversa e quer, logo de cara, um relatório completo de:
+1. **O que está pronto hoje** — resumir a partir das seções abaixo (v2.1.0 base, Mesada, i18n, v4.0 relatório, v4.1 painel do responsável, v5.0 foto/áudio, auditoria geral)
+2. **Próximos passos planejados** — hoje não há nenhum item pendente obrigatório (ver "Próximo passo" da Sessão 036)
+
+**Depois do relatório, o usuário quer começar a planejar o "Tarefas Escolares 5.0".**
+
+**Atenção a uma possível confusão de nomes:** já existe uma "v5.0" **interna** do projeto — a de importação de tarefas por foto/áudio via IA (Gemini), já implementada e no ar (ver `docs/V5_ESPECIFICACAO_IMPORTACAO_POR_IMAGEM.md`). O "Tarefas Escolares 5.0" que o usuário mencionou agora soa como a **versão geral do app** (hoje `2.1.0` no `package.json`) ganhando um salto de versão com "algumas inovações" — ele disse literalmente "quero algumas inovações, então criar o tarefas escolares cinco ponto zero numa próxima conversa", sem especificar quais inovações. **Ele não disse ainda o que quer mudar/adicionar.**
+
+**Ação obrigatória no início da Etapa 20:** depois do relatório de status, perguntar ao usuário quais inovações ele tem em mente para essa v5.0 geral — não presumir nem sugerir escopo sozinho antes de ouvir o que ele quer. Ele mesmo disse "faz tempo que eu não mexo nele", sugerindo que pode trazer ideias novas seguidas de fora do roadmap atual (`docs/ROADMAP.md`), que hoje só lista: resumo semanal automático, PWA offline completo, exportar Agenda pra `.ics`, widget de tarefas do dia, compartilhamento de tarefa avulsa via link — nenhum desses foi pedido explicitamente ainda, são só candidatos antigos.
+
+---
+
 ## [Etapa 19 / Sessão 036] - Painel completo do responsável (v4.1), correção do e-mail de cadastro, tutorial atualizado, itens da auditoria resolvidos
 **Data:** 2026-07-27
 **Branch:** `main`

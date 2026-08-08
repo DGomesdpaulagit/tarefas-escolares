@@ -451,6 +451,12 @@ Criado `docs/CHECKLIST_PUBLICACAO.md` (Sessão 032, 2026-07-24) a pedido do usu�
 
 ## 22. Próximo Passo Exato
 
+### 🎯 PRÓXIMA ETAPA (20): planejar o "Tarefas Escolares 5.0" — aguardando escopo do usuário
+
+Ao final da Etapa 19 (2026-07-27), o usuário avisou que ia abrir uma nova conversa (contexto perto do limite) e pediu, logo no início dela, um relatório do que está pronto + próximos passos, seguido do planejamento de um **"Tarefas Escolares 5.0"** com "algumas inovações" — **sem especificar quais ainda**. Disse literalmente: "faz tempo que eu não mexo nele, e quero algumas inovações".
+
+**Cuidado com colisão de nomes:** existe uma "v5.0" **interna** já implementada (importação por foto/áudio via Gemini — ver `docs/V5_ESPECIFICACAO_IMPORTACAO_POR_IMAGEM.md`). O "Tarefas Escolares 5.0" mencionado agora parece ser a **versão geral do app** (hoje `2.1.0`), não a mesma coisa. **Primeira ação da próxima conversa, depois do relatório de status: perguntar ao usuário quais inovações ele quer**, sem presumir ou sugerir escopo sozinho — ele não disse ainda.
+
 ### ✅ v4.1 — Painel completo do responsável + correção do e-mail + tutorial (Sessão 036, 2026-07-27)
 
 **Erro de cadastro do responsável, diagnosticado:** era o domínio de teste do Resend rejeitando um destinatário diferente do dono da conta — não bug de código. Usuário optou por continuar testando só com o próprio e-mail por ora.
