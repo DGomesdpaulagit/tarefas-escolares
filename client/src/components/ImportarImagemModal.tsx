@@ -90,7 +90,6 @@ export default function ImportarImagemModal({ onClose }: ImportarImagemModalProp
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
-                capture="environment"
                 onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFileSelect(f); }}
                 className="hidden"
                 aria-label={t("importarImagem.selecionarImagem")}
