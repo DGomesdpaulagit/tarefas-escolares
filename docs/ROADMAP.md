@@ -1,5 +1,9 @@
 # Roadmap — Tarefas Escolares
 
+## v6.0 — Captura de atividades do Teams — 📋 planejada, não implementada (Sessão 037-cont., 2026-08-14)
+
+Usuário quer que atribuições/notificações do Microsoft Teams (plataforma da escola) virem tarefas automaticamente, incluindo as que passaram do prazo sem ele perceber. **Especificação completa:** [`docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md`](./V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md) — inclui pesquisa de viabilidade (integração real via Microsoft Graph API exige consentimento do TI da escola, ver seção 3) e o caminho recomendado (lembrete diário + importação por foto já existente, aprimorada pra capturar observação/módulo e marcar origem "TEAMS"). **Decisão pendente antes de codar: seção 5 do documento.** Usuário vai iniciar a implementação numa conversa nova.
+
 ## "Tarefas Escolares 5.0" (versão geral do app) — em andamento (Etapa 20, iniciada Sessão 037, 2026-08-08)
 
 Planejamento pedido pelo usuário no início da Etapa 20: PWA offline, módulo de Avaliações (agendamento de provas conectado à Mesada) e reestruturação da sidebar. Rebatização do app (sair do nome "Tarefas Escolares" para algo mais amplo, voltado a estudantes em geral) fica para depois de tudo isso pronto — só a intenção está registrada, sem nome definido ainda.

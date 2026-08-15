@@ -8,6 +8,11 @@ Versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Corrigido + planejado (Etapa 20 / Sessão 037b — 2026-08-14) — bugfix foto pela galeria + planejamento v6.0 (Teams)
+- **Foto pela galeria:** removido `capture="environment"` do input em `ImportarImagemModal.tsx`, que forçava abrir a câmera direto em navegadores mobile sem opção de escolher da galeria.
+- **E-mail do responsável:** diagnosticado (não corrigido por código) — mesma limitação já conhecida do domínio de teste do Resend, que só entrega para o e-mail dono da conta. Confirmado via logs da Edge Function.
+- **v6.0 planejada:** especificação completa para captura automática de atividades do Microsoft Teams em `docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md` — nenhum código implementado, fica para a próxima conversa.
+
 ### Adicionado (Etapa 20 / Sessão 037 — 2026-08-08) — PWA offline, módulo Avaliações, reestruturação da Sidebar
 Usuário pediu, na mesma conversa: (1) modo offline via PWA; (2) planejamento e depois implementação de um módulo de "Avaliações" (agendamento de provas com conceito, conectado à Mesada); (3) reestruturação da sidebar (rolagem interna, remoção dos filtros duplicados).
 

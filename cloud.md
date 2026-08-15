@@ -12,8 +12,44 @@ Lido automaticamente no início de cada nova conversa.
 
 ---
 
-## ETAPA ATUAL: Etapa 20 - "Tarefas Escolares 5.0" (PWA offline + Avaliações + sidebar)
-## SESSÃO ATUAL: [Sessão 037] - PWA offline, módulo Avaliações conectado à Mesada, sidebar reestruturada ✅ CONCLUÍDA
+## ETAPA ATUAL: Etapa 20 - "Tarefas Escolares 5.0" (PWA offline + Avaliações + sidebar) + planejamento v6.0 (Teams)
+## SESSÃO ATUAL: [Sessão 037] - PWA offline, módulo Avaliações conectado à Mesada, sidebar reestruturada, bugfixes (e-mail/foto), planejamento v6.0 ✅ CONCLUÍDA
+
+---
+
+## ⚠️ AVISO PARA A PRÓXIMA CONVERSA (Etapa 21) — LER PRIMEIRO
+
+O usuário disse que vai abrir uma **nova conversa** pra começar a "v6.0": captura automática de atividades do Microsoft Teams (a plataforma que a escola dele usa) como tarefas no app, incluindo as que passaram do prazo sem ele perceber.
+
+**Especificação completa já pronta:** [`docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md`](./docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md). **Leia esse documento inteiro antes de codar qualquer coisa** — ele tem uma pesquisa de viabilidade importante: a integração real via Microsoft Graph API exige que o **TI da escola** conceda consentimento admin, o que não está sob controle do projeto nem do usuário sozinho. Por isso o documento recomenda um caminho alternativo (seção 3B): lembrete diário numa hora fixa + importação por foto do print do Teams, reaproveitando o pipeline de IA que já existe (Gemini) — só precisa capturar mais campos (observação/módulo) e marcar `origin: "TEAMS"`.
+
+**Ação obrigatória no início da Etapa 21:** confirmar com o usuário as decisões da seção 5 do documento (caminho 3A vs 3B, horário do lembrete fixo ou configurável, notificação só com app aberto ou push mesmo fechado, nome do botão de entrada) — não presumir e sair implementando sem essas respostas.
+
+---
+
+## [Etapa 20 / Sessão 037b] - Bugfixes: e-mail do responsável (diagnóstico) + foto pela galeria + planejamento v6.0
+**Data:** 2026-08-14
+**Branch:** `main`
+**Status:** ✅ Concluída
+
+### O que foi pedido
+Usuário reportou dois problemas e depois pediu planejamento documentado de um novo recurso: (1) cadastro de e-mail do responsável falhando; (2) importação de tarefa por foto só abrindo a câmera, sem opção de galeria; (3) documentar um recurso de captura automática do Microsoft Teams pra começar numa conversa nova.
+
+### E-mail do responsável — diagnosticado, não é bug
+Confirmado via `query_logs` (Edge Function `guardian-request-code`, source `function_logs`): erro real do Resend — `"You can only send testing emails to your own email address (daviphone22@gmail.com)"`. Mesma limitação já registrada em sessões anteriores: domínio de teste do Resend só entrega pro dono da conta. Não corrigível por código. Usuário perguntou sobre domínio grátis pra resolver — expliquei que domínios realmente grátis (Freenom etc.) não existem mais desde 2023 e os que restam têm reputação ruim (caem em spam), sugeri eu.org (grátis de verdade, aprovação manual) ou um domínio pago barato como alternativa mais confiável. Sem decisão tomada ainda — fica em aberto, não é bloqueante pra mais nada.
+
+### Foto pela galeria — corrigido
+`ImportarImagemModal.tsx` tinha `capture="environment"` no input de arquivo, que força abrir a câmera direto em navegadores mobile, sem opção de galeria. Removido. **Detalhe de processo:** a mudança inicial não tinha sido commitada/enviada quando o usuário testou no celular (por isso "não funcionou" na primeira tentativa) — corrigido dando push depois, funcionando após o deploy.
+
+### Planejamento v6.0 — Teams (documentação, sem código)
+Ver aviso no topo deste arquivo e `docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md`.
+
+### Verificação feita
+- `npm run build` — 0 erros TS
+- Logs da Edge Function consultados via `query_logs` pra confirmar a causa raiz real do erro de e-mail (não presumido)
+
+### Próximo passo
+Obrigatório: ler `docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md` no início da Etapa 21 e resolver as decisões da seção 5 antes de implementar.
 
 ---
 

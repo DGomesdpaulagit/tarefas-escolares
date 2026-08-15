@@ -451,9 +451,19 @@ Criado `docs/CHECKLIST_PUBLICACAO.md` (Sessão 032, 2026-07-24) a pedido do usu�
 
 ## 22. Próximo Passo Exato
 
-### 🎯 PRÓXIMA ETAPA (21): sem pendência obrigatória — continuar o "Tarefas Escolares 5.0"
+### 🎯 PRÓXIMA ETAPA (21): v6.0 — captura automática do Microsoft Teams (LER O DOC ANTES DE CODAR)
 
-Ao final da Etapa 20 (Sessão 037, 2026-08-08), os três itens que o usuário pediu para essa rodada foram entregues: PWA offline, módulo Avaliações (com sincronização de conceito com a Mesada) e reestruturação da sidebar. Nenhum item obrigatório ficou pendente. Se o usuário quiser continuar o "Tarefas Escolares 5.0", os candidatos ainda em aberto são: renomear o app (decisão de nome ainda não tomada) e as "outras melhorias candidatas" já listadas em `docs/ROADMAP.md` (resumo semanal, exportar `.ics`, widget de tarefas do dia, compartilhamento de tarefa avulsa).
+Usuário vai abrir uma nova conversa pra implementar a **v6.0**: atribuições/notificações do Microsoft Teams (plataforma da escola) virando tarefas automaticamente, incluindo as que passaram do prazo sem ele ver. **Especificação completa já pronta:** `docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md` (ver também aviso no topo de `cloud.md`).
+
+**Achado importante da pesquisa de viabilidade:** integração real via Microsoft Graph Education API exige consentimento do TI da escola — fora do controle do projeto. Caminho recomendado no documento (seção 3B): lembrete diário + importação por foto (reaproveita o pipeline de IA já existente da v5.0 interna), com o prompt da Edge Function ganhando extração de observação/módulo e `origin: "TEAMS"` pré-preenchido. **Decisões pendentes na seção 5 do documento** precisam ser confirmadas com o usuário antes de codar — não presumir.
+
+### ✅ Sessão 037b — Bugfixes (e-mail do responsável, foto pela galeria) + planejamento v6.0 (2026-08-14)
+
+**E-mail do responsável:** diagnosticado via `query_logs` — não é bug, é a mesma limitação já conhecida do domínio de teste do Resend (só entrega pro dono da conta, `daviphone22@gmail.com`). Usuário perguntou sobre domínio grátis; expliquei que domínios grátis "de verdade" praticamente não existem mais (Freenom morreu em 2023) e os que sobram têm reputação ruim pra e-mail — sugeri eu.org ou um domínio pago barato. **Sem decisão tomada, fica em aberto.**
+
+**Foto pela galeria:** `capture="environment"` removido do input em `ImportarImagemModal.tsx` (forçava câmera, sem opção de galeria). Nota de processo: o primeiro teste do usuário falhou porque a mudança ainda não tinha sido commitada/enviada — corrigido no push seguinte.
+
+**v6.0:** planejamento documentado em `docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md`, nenhum código implementado ainda (ver acima).
 
 ### ✅ Etapa 20 / Sessão 037 — PWA offline + módulo Avaliações + sidebar reestruturada (2026-08-08)
 
