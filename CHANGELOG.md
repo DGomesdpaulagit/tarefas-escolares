@@ -8,6 +8,9 @@ Versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Documentação (Etapa 20 / Sessão 037c — 2026-09-16) — revisão completa, sem mudança de código
+Auditoria de toda a documentação do projeto contra o estado real do código. Principais correções: `MEMORY.md` tinha seções congeladas desde ~Sessão 17 (marcadas como históricas, com nota apontando pra fonte atual); `DOCUMENTACAO_PROJETO.md` tinha cabeçalho contraditório (branch `v3-mesada-pessoal` citada como ativa, mesclada em `main` há meses); `docs/BANCO_DE_DADOS.md` não documentava a tabela `avaliacoes` nem colunas novas de `guardians`; `BUGS.md` tinha 2 bugs corrigidos ainda marcados como pendentes. Nenhum código alterado — só `.md`.
+
 ### Corrigido + planejado (Etapa 20 / Sessão 037b — 2026-08-14) — bugfix foto pela galeria + planejamento v6.0 (Teams)
 - **Foto pela galeria:** removido `capture="environment"` do input em `ImportarImagemModal.tsx`, que forçava abrir a câmera direto em navegadores mobile sem opção de escolher da galeria.
 - **E-mail do responsável:** diagnosticado (não corrigido por código) — mesma limitação já conhecida do domínio de teste do Resend, que só entrega para o e-mail dono da conta. Confirmado via logs da Edge Function.

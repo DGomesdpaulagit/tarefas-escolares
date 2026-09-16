@@ -12,8 +12,31 @@ Lido automaticamente no início de cada nova conversa.
 
 ---
 
-## ETAPA ATUAL: Etapa 20 - "Tarefas Escolares 5.0" (PWA offline + Avaliações + sidebar) + planejamento v6.0 (Teams)
-## SESSÃO ATUAL: [Sessão 037] - PWA offline, módulo Avaliações conectado à Mesada, sidebar reestruturada, bugfixes (e-mail/foto), planejamento v6.0 ✅ CONCLUÍDA
+## ETAPA ATUAL: Etapa 20 - "Tarefas Escolares 5.0" (PWA offline + Avaliações + sidebar) + planejamento v6.0 (Teams) + auditoria de documentação
+## SESSÃO ATUAL: [Sessão 037c] - Revisão completa da documentação (sem mudança de código) ✅ CONCLUÍDA
+
+---
+
+## [Etapa 20 / Sessão 037c] - Revisão completa da documentação do projeto
+**Data:** 2026-09-16
+**Branch:** `main`
+**Status:** ✅ Concluída
+
+### O que foi pedido
+"Faça uma revisão completa da documentação atual deste projeto" — garantir que os documentos representem o estado real e que outro agente consiga continuar o trabalho sem a conversa original. Regra explícita: nenhuma mudança de código, nenhuma reorganização de pastas, nada apagado.
+
+### O que foi encontrado
+`MEMORY.md` tinha um "split de personalidade": a seção 22 (log narrativo) estava sempre atualizada até a Sessão 037b, mas as seções 1/9/11/12/13/19/21 (visão geral, banco, funcionalidades, roadmap por fases) estavam congeladas desde por volta da Sessão 8–17 — nunca atualizadas depois disso. `DOCUMENTACAO_PROJETO.md` (o documento central) tinha um cabeçalho contraditório, citando a branch `v3-mesada-pessoal` como estratégia ativa quando ela foi mesclada em `main` há vários meses (a seção 25 do próprio documento já continha a correção, só o cabeçalho não tinha sido atualizado). `docs/BANCO_DE_DADOS.md` não documentava a tabela `avaliacoes` (migration 013) nem as colunas novas de `guardians` (migration 012) — schema real desatualizado num documento que existe justamente para descrever o schema real. `BUGS.md` tinha dois bugs marcados como "pendentes" (código morto do server Express, filtros sem legenda) que já tinham sido corrigidos em sessões passadas, além de dois IDs duplicados (BUG-016 e BUG-017 cada um usado duas vezes). `LINKS.md` não listava vários dos próprios arquivos de documentação do projeto.
+
+### O que foi feito
+Atualizados 11 arquivos `.md` (nenhum arquivo de código tocado): `MEMORY.md`, `MEMORY_CORE.md`, `DOCUMENTACAO_PROJETO.md`, `docs/BANCO_DE_DADOS.md`, `docs/ARQUITETURA.md`, `BUGS.md`, `LINKS.md`, `README.md`, `docs/ROADMAP.md`, `docs/CHECKLIST_PUBLICACAO.md`, `PROMPTS.md`. Seções desatualizadas do `MEMORY.md` foram marcadas como históricas (com nota clara e link para a fonte atual) em vez de reescritas por cima — preserva o registro original sem deixar o leitor achar que aquilo é o estado de hoje. Nova seção 27 criada no `DOCUMENTACAO_PROJETO.md` cobrindo tudo que faltava (v4.1, Avaliações, PWA, sidebar, planejamento v6.0). Nenhum documento novo foi criado do zero — tudo foi consolidado nos documentos centrais já existentes, como pedido.
+
+### Verificação feita
+- `npm run build` — 0 erros TS (confirmação de que nada de código foi afetado, já que só `.md` foi alterado)
+- `git status`/`git diff --stat` conferidos antes do commit — só arquivos de documentação no diff
+
+### Próximo passo
+Sem mudança: continua sendo a **v6.0** (ver aviso logo abaixo, inalterado desta sessão).
 
 ---
 
