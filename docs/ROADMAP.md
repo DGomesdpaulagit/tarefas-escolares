@@ -211,7 +211,7 @@ Usuário tira uma foto/print do quadro de avisos, agenda escolar em papel ou men
 
 - [ ] App mobile (React Native ou PWA)
 - [ ] Integração com Google Calendar
-- [ ] Integração com Microsoft Teams
+- [ ] Integração com Microsoft Teams — **ver seção "v6.0 — Captura de atividades do Teams" no topo deste arquivo**, planejamento completo já feito
 - [x] OCR — fotografar quadro-negro para criar tarefa — **superado pela especificação completa da v5.0**, ver seção no topo deste arquivo e `docs/V5_ESPECIFICACAO_IMPORTACAO_POR_IMAGEM.md`
 - [ ] IA — sugestão de prioridade automática
 - [x] Multi-idioma completo — entregue na Sessão 029 (i18n real pt-BR/en/es, cobertura completa de páginas, modais, componentes e tutorial guiado)

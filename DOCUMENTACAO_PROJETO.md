@@ -1,10 +1,11 @@
 # Tarefas Escolares — Documentação Oficial do Projeto
 
-**Versão atual (pública):** 2.1.0 — **ENCERRADA**
-**Versão em uso pessoal:** 3.0 (branch `v3-mesada-pessoal`, não publicada — ver seção 25)
-**Última atualização da documentação:** 2026-07-22
+**Versão base (v2.1.0):** entregue e estável — descrita nas seções 1 a 24 deste documento
+**Versão em produção hoje:** v2.1.0 + Mesada (v3.0) + relatório e painel do responsável (v4.0/v4.1) + importação por IA (v5.0) + Avaliações/PWA offline ("Tarefas Escolares 5.0") — tudo na branch única `main`, ver seções 25–27. **Não existe mais separação por branch** (`v3-mesada-pessoal` foi mesclada em `main` em 2026-07-23) — a única proteção do módulo de Mesada hoje é a feature flag `VITE_ENABLE_MESADA_MODULE`.
+**v6.0 (integração com Microsoft Teams):** planejada, não implementada — ver `docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md`
+**Última atualização da documentação:** 2026-09-16
 **Repositório:** https://github.com/DGomesdpaulagit/tarefas-escolares
-**Produção (pública, v2.1.0):** https://tarefas-escolares-five.vercel.app
+**Produção:** https://tarefas-escolares-five.vercel.app
 
 ---
 
@@ -36,6 +37,7 @@
 24. [Conclusão final](#24-conclusão-final)
 25. [Anexo — v3.0: Módulo de Mesada + Tutorial guiado](#25-anexo--v30-módulo-de-mesada--tutorial-guiado)
 26. [Anexo — v4.0 (relatório ao responsável) e v5.0 (importação por foto/áudio)](#26-anexo--v40-relatório-ao-responsável-e-v50-importação-por-fotoáudio)
+27. [Anexo — "Tarefas Escolares 5.0": PWA offline, Avaliações, painel do responsável (v4.1), sidebar; planejamento v6.0](#27-anexo--tarefas-escolares-50-pwa-offline-avaliações-painel-do-responsável-v41-sidebar-planejamento-v60)
 
 ---
 
@@ -1037,8 +1039,9 @@ Sem precisar refatorar componente por componente, troca de tema funciona em todo
 - **Tarefas recorrentes** — gerar automaticamente tarefas semanais ou mensais ("Aula de Matemática toda quarta")
 - **Tags / labels customizáveis** — além de Setor e Origem, permitir tags livres
 - **Sugestão de prioridade via IA** — analisar histórico e título da tarefa para sugerir prioridade (diferente da v5.0, que já extrai prioridade do conteúdo de uma foto/áudio — isso seria sobre tarefas digitadas manualmente)
-- **Integração com Google Calendar / Microsoft Teams** — sincronização de eventos e tarefas
-- **Modo offline (PWA completo)** — cache de tarefas via Service Worker + IndexedDB para uso sem internet
+- **Integração com Google Calendar** — sincronização de eventos e tarefas
+- ~~Integração com Microsoft Teams~~ — **📋 planejamento completo já feito (v6.0)**, ver `docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md` e seção 27; não implementada ainda
+- ~~Modo offline (PWA completo)~~ — **✅ entregue na Sessão 037** (cache do app shell via Service Worker v3; ainda sem fila de escrita/sincronização offline — ver seção 27)
 
 ### 23.3 Longo prazo
 
@@ -1147,8 +1150,34 @@ Os dois modos (foto e áudio) vivem dentro de um seletor único ao criar uma tar
 
 ---
 
-**Documento gerado em:** 2026-05-29 · **Anexo v3.0 adicionado em:** 2026-07-22 · **Anexos v4.0/v5.0 e revisão geral em:** 2026-07-27
-**Versão do sistema documentada:** 2.1.0 + 3.0 (Mesada) + 4.0 (relatório ao responsável) + 5.0 (importação por IA) — tudo em `main`
+---
+
+## 27. Anexo — "Tarefas Escolares 5.0": PWA offline, Avaliações, painel do responsável (v4.1), sidebar; planejamento v6.0
+
+> Esta seção documenta trabalho posterior ao Anexo 26 (v4.0/v5.0). Adicionada na revisão de documentação de 2026-09-16, a partir do histórico já registrado em `cloud.md` e `MEMORY.md`.
+
+### 27.1 v4.1 — Painel completo do responsável (Sessão 036, 2026-07-27)
+
+Além do relatório mensal por e-mail (v4.0), o responsável ganhou um **link próprio, sem login/senha** (`/responsavel?token=`), mostrando tarefas completas, métricas e a Mesada (se houver) em tempo real. Migration `012_guardian_dashboard` adicionou `guardians.nome` (usado numa saudação personalizada) e `guardians.access_token` (token do painel, deliberadamente separado do `unsubscribe_token` — consequência de vazamento é diferente para cada um). Edge Function pública `guardian-dashboard` faz a autenticação pelo próprio token, sem conta. Testado com dados reais do usuário direto no navegador.
+
+### 27.2 "Tarefas Escolares 5.0" (Sessão 037, 2026-08-08)
+
+Três pedidos na mesma conversa, entregues juntos:
+
+- **PWA offline** — `sw.js` (v3) ganhou precache do app shell e cache runtime (`stale-while-revalidate`), permitindo abrir o app sem internet e ver o último estado carregado. Não inclui fila de escrita offline (criar/editar tarefa sem conexão e sincronizar depois).
+- **Sidebar reestruturada** — passou a ter rolagem interna (resumo + navegação + filtros num único container), evitando que itens de baixo ficassem inacessíveis em telas curtas. Depois, por pedido explícito do usuário, os blocos "Filtrar por Status" e "Por Disciplina" foram removidos por completo — já existiam, mais completos, dentro da página Tarefas.
+- **Módulo Avaliações** (novo) — agendamento de provas com conceito (MB/B/R/I) opcional, migration `013_avaliacoes`, página própria `/avaliacoes`. **Sincronizado com a Mesada em código:** ao lançar um conceito numa avaliação cuja disciplina também é `mesada_materia`, o app chama o mesmo `MesadaContext.lancarNota()` usado pela Mesada, em vez de duplicar o cálculo de valor e o limite de MB por período. Integrado à Agenda com cor própria (violeta) e criação direta; bloco "Próximas avaliações" na Visão Geral.
+
+### 27.3 Sessão 037b (2026-08-14) — bugfixes e planejamento v6.0
+
+- **Foto pela galeria:** corrigido `ImportarImagemModal.tsx` (removido `capture="environment"`, que forçava a câmera).
+- **E-mail do responsável:** diagnosticado como limitação do domínio de teste do Resend (só entrega para o dono da conta), não um bug de código.
+- **v6.0 planejada:** especificação completa em `docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md` para captura automática de atividades do Microsoft Teams como tarefas. Pesquisa de viabilidade concluiu que o acesso direto via Microsoft Graph Education API exige consentimento do TI da escola (fora do controle do projeto); caminho recomendado é um lembrete diário combinado com a importação por foto já existente. **Nenhum código implementado ainda** — decisões em aberto na seção 5 do documento.
+
+---
+
+**Documento gerado em:** 2026-05-29 · **Anexo v3.0 adicionado em:** 2026-07-22 · **Anexos v4.0/v5.0 e revisão geral em:** 2026-07-27 · **Anexo v4.1/"5.0"/v6.0 e revisão geral em:** 2026-09-16
+**Versão do sistema documentada:** 2.1.0 + 3.0 (Mesada) + 4.0/4.1 (relatório e painel do responsável) + 5.0 (importação por IA) + Avaliações/PWA offline — tudo em `main`. v6.0 (Teams) planejada, não implementada.
 **Autoria do projeto:** Davi Gomes de Paula
 **Pareamento técnico ao longo do desenvolvimento:** Claude (Anthropic) via Claude Code
 

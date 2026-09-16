@@ -11,15 +11,17 @@ Sistema profissional de gerenciamento de tarefas escolares com autenticação re
 - **Nova Tarefa em 3 modos** — escrever manualmente, importar por **foto** (quadro/agenda) ou por **áudio** (gravação ou upload), com análise por IA (Google Gemini) sugerindo as tarefas
 - **Importação de planilhas** (.xlsx e .csv) e **exportação** (JSON e Excel), com histórico
 - **Dashboard "Visão Geral"** com progresso da semana, desempenho geral e próximos prazos
-- **Agenda** com visão semanal e mensal, criação rápida por dia
+- **Agenda** com visão semanal e mensal, criação rápida por dia (tarefas e avaliações, com cores distintas)
+- **Avaliações** — agendamento de provas com conceito (MB/B/R/I) opcional, sincronizável com a Mesada
 - **Dashboard de métricas** com gráficos interativos e Perfil Inteligente (insights automáticos)
 - **Catálogo visual de Disciplinas** (emoji, cor, contagem de tarefas)
 - **Relatório mensal para o responsável** (opcional) — resumo do desempenho enviado por e-mail todo dia 25, com verificação por código de 6 dígitos
+- **Painel completo do responsável** (opcional) — link próprio sem login/senha, com tarefas, desempenho e Mesada em tempo real
 - **Notificações push** (Web Push) configuráveis
 - **Onboarding guiado** e **tutorial interativo** (spotlight) explicando cada área do app
 - **i18n real** — interface completa em pt-BR, en e es
 - **Tema claro/escuro** — Academic Dark/Light
-- **Design responsivo**, PWA instalável
+- **PWA instalável com cache offline** — abre e mostra o último estado mesmo sem internet (sem fila de escrita offline ainda)
 - **Módulo de Mesada por Desempenho** (uso pessoal, atrás de feature flag — ver seção Branches)
 
 ## 🚀 Stack
@@ -109,6 +111,7 @@ supabase/
 - [Especificação: Mesada por Desempenho](docs/V3_ESPECIFICACAO_MODULO_MESADA.md)
 - [Especificação: Relatório ao responsável](docs/V4_ESPECIFICACAO_RELATORIO_RESPONSAVEL.md)
 - [Especificação: Importação por foto/áudio](docs/V5_ESPECIFICACAO_IMPORTACAO_POR_IMAGEM.md)
+- [Especificação: Integração com Microsoft Teams (planejada)](docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md)
 - [Documentação completa do projeto](DOCUMENTACAO_PROJETO.md)
 - [Registro de continuidade entre sessões](cloud.md)
 

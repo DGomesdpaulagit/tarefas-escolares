@@ -1,15 +1,17 @@
 # MEMORY.md — Tarefas Escolares
 > Fonte oficial de contexto do projeto. Atualizar após cada sessão de trabalho.
-> **Última atualização:** 2026-07-23 (Sessão 029 — Mesada + Tutorial mesclados em `main`; i18n real com cobertura completa — páginas, todos os modais, tutorial guiado e Visão Geral revisada pós-deploy; `VITE_ENABLE_MESADA_MODULE=true` configurada em produção no Vercel)
+> **Última atualização:** 2026-08-14 (Sessão 037b — PWA offline, módulo Avaliações conectado à Mesada, sidebar reestruturada, bugfix de importação por foto, planejamento da v6.0 — integração com Microsoft Teams. Ver seção 22 para o log completo e atualizado sessão a sessão.)
+>
+> ⚠️ **Nota sobre este documento (2026-09-16, revisão de documentação):** as seções 1, 9, 11, 12, 13, 19 e 21 abaixo descrevem o **estado do projeto por volta da Sessão 8–17 (v2.1.0 original)** e não foram atualizadas desde então — ficaram congeladas enquanto o projeto evoluiu (Mesada, i18n, v4.0, v5.0, Avaliações, PWA, planejamento v6.0). Preservadas como registro histórico, **não como estado atual**. Para o estado atual real, use: **seção 22** (log narrativo, sempre atualizado), `docs/ROADMAP.md`, `README.md` e `docs/BANCO_DE_DADOS.md`.
 
 ---
 
 ## 1. Visão Geral do Projeto
 
 **Nome:** Tarefas Escolares  
-**Versão:** 2.0.0  
-**Tipo:** SaaS Web App — Gerenciador de tarefas escolares  
-**Status:** ✅ Em produção, 100% funcional
+**Versão:** 2.0.0 (nesta seção histórica — a versão real atual do `package.json` é **2.1.0**, e o app em produção também inclui Mesada, i18n, v4.0/v4.1, v5.0 e o módulo Avaliações; ver nota no topo do arquivo)  
+**Tipo:** SaaS Web App / PWA — Gerenciador de tarefas escolares  
+**Status:** ✅ Em produção, 100% funcional (descrição desta seção reflete só o escopo original — CRUD de tarefas, métricas, agenda, importação de planilha)
 
 Aplicação que permite a estudantes gerenciar tarefas escolares com CRUD completo, métricas, agenda, importação de planilhas e sincronização entre dispositivos via Supabase.
 
@@ -179,6 +181,8 @@ tarefas-escolares-app/
 
 ## 9. Banco de Dados Supabase
 
+> ⚠️ **Histórica — só as 5 tabelas originais.** O schema real de produção hoje tem 13 migrations aplicadas (`supabase/migrations/001`–`013`) e muitas tabelas a mais (`push_subscriptions`, `mesada_config`/`mesada_materias`/`mesada_notas`, `guardians`/`guardian_codes`/`guardian_reports_log`, `image_analysis_usage`/`audio_analysis_usage`, `avaliacoes`). **Schema completo e atualizado: `docs/BANCO_DE_DADOS.md`.**
+
 ### Tabelas
 | Tabela | Descrição |
 |---|---|
@@ -231,6 +235,8 @@ created_at, updated_at, completed_at
 
 ## 11. Funcionalidades Implementadas (✅ 100%)
 
+> ⚠️ **Histórica.** Esta tabela reflete só o escopo da v2.1.0 original (Sessões 1–17). Desde então foram entregues também: Mesada por Desempenho, i18n real (pt-BR/en/es), relatório mensal + painel do responsável (v4.0/v4.1), importação por foto/áudio via IA (v5.0), módulo Avaliações, PWA offline e sidebar reestruturada. **Lista completa e atual: `README.md`** (seção Funcionalidades) ou o log da seção 22 abaixo.
+
 | # | Funcionalidade | Arquivo principal |
 |---|---|---|
 | 1 | Login / Cadastro (email + senha) | `Login.tsx` + `authService.ts` |
@@ -259,6 +265,8 @@ created_at, updated_at, completed_at
 
 ## 12. Funcionalidades Parcialmente Implementadas (⚠️)
 
+> ⚠️ **Histórica e desatualizada** — mantida sem edição para preservar o registro original, mas **todos os itens abaixo foram concluídos** em sessões posteriores (ver seção 21, Fases 1–3, e a seção 22). Por exemplo, "Tema Claro/Escuro 30%" está em 100% desde a Sessão 12.
+
 | # | Funcionalidade | Status | O que falta |
 |---|---|---|---|
 | 1 | Tema Claro/Escuro | 30% | `ThemeContext.tsx` existe, CSS do light theme falta em `index.css` |
@@ -271,6 +279,8 @@ created_at, updated_at, completed_at
 ---
 
 ## 13. Funcionalidades Pendentes (❌ 0%)
+
+> ⚠️ **Histórica e desatualizada** — todos os itens abaixo foram concluídos (Fases 1–3, ver seção 21). Nenhum reflete pendência real hoje. Pendências reais atuais: ver `docs/ROADMAP.md` e a seção 22 abaixo.
 
 | # | Funcionalidade | Fase | Prioridade |
 |---|---|---|---|
@@ -367,7 +377,7 @@ Push para branch main
 ## 19. Estratégia de Tokens (Claude)
 
 ### Contexto técnico
-- Claude Sonnet 4.6: janela de **200K tokens**
+- NÃO CONFIRMADO: qual modelo Claude específico foi usado em cada sessão passada (esta seção citava "Claude Sonnet 4.6" — não confirmável retroativamente e não é mais o modelo atual). O que importa para o fluxo é: janela de contexto grande, mas finita
 - Conversas longas são **comprimidas automaticamente** (resumo substitui histórico)
 - Tokens são renovados ao iniciar **nova conversa**
 
@@ -416,6 +426,8 @@ Claude trabalha → Atualiza MEMORY.md → git commit + push → Obsidian sincro
 ---
 
 ## 21. Roadmap em Fases
+
+> Esta seção cobre só as Fases 0–3 do roadmap original da v2.1.0 (todas concluídas). O roadmap contínuo do projeto (v3.0 Mesada, v4.0/v4.1, v5.0, "Tarefas Escolares 5.0"/Avaliações/PWA, v6.0 Teams) vive em **`docs/ROADMAP.md`**, mantido atualizado.
 
 ### ✅ Fase 0 — Base (Concluída)
 - Remoção completa de artefatos Manus AI
@@ -697,6 +709,7 @@ O Claude lê este MEMORY.md, identifica o próximo passo e pergunta se pode inic
 | 2026-07-23 | [Etapa 17 / Sessão 029m] Fechamento da sessão a pedido do usuário: criada especificação técnica completa (`docs/V5_ESPECIFICACAO_IMPORTACAO_POR_IMAGEM.md`) para o recurso pedido de registro de tarefas via foto/print com análise de IA — inclui arquitetura (Storage + Edge Function + provedor de visão a decidir), regras de "recomendar detalhamento" quando a tarefa extraída vier incompleta, e checklist de implementação. `docs/ROADMAP.md` ganhou seção v5.0 no topo com esse recurso + outras 8 melhorias candidatas (assistente de estudos por IA, resumo semanal, PWA offline, exportar .ics, heatmap de conclusão, metas por período, compartilhamento de tarefa avulsa). Nenhum código implementado — documento de planejamento para a próxima conversa |
 | 2026-07-22 | [Etapa 17 / Sessão 028] Módulo de Mesada completo (branch `v3-mesada-pessoal`) em 6 blocos: (1) base — migration `007_mesada_module`, `mesadaService.ts`, `MesadaContext.tsx` (Eixo A + limite de MB travando), `Mesada.tsx`, `MesadaMateriaModal.tsx`; (2) importar Disciplinas em lote; (3) Grade do boletim + gráfico de desempenho por matéria; (4) termômetro, lembrete mensal, virada de ano herdando config, data ao vivo; (5) Tutorial guiado do app com spotlight (`TourContext`, `TourOverlay`, 19 passos); (6) ajustes finos do tutorial (velocidade, posição do card, oferta a usuários novos) — build 0 erros em todos os blocos, sem próximos passos pendentes |
 | 2026-08-08 | [Etapa 20 / Sessão 037] Início do planejamento do "Tarefas Escolares 5.0": usuário pediu PWA offline, módulo de Avaliações (agendamento de provas com nota, conectado à Mesada) e reestruturação da sidebar (menu sobrecarregado). Mockups interativos da sidebar mostrados antes de codar (rolagem interna, não remoção de itens). Implementado: `sw.js` v3 com cache do app shell + runtime (PWA offline funcional, sem fila de escrita); sidebar com rolagem interna e depois sem os blocos "Filtrar por Status"/"Por Disciplina" (duplicados da página Tarefas, removidos a pedido); módulo Avaliações completo (migration `013_avaliacoes`, página `/avaliacoes`, sincronização de conceito com `MesadaContext.lancarNota()`, integração colorida na Agenda com criação direta, bloco na Visão Geral). Build 0 erros em cada etapa; usuário testou criação de avaliação e a rolagem da sidebar em produção local |
+| 2026-08-14 | [Etapa 20 / Sessão 037b] Bugfixes + planejamento v6.0: e-mail do responsável diagnosticado (limitação do domínio de teste do Resend, não é bug — confirmado via `query_logs`), foto pela galeria corrigida (`capture="environment"` removido de `ImportarImagemModal.tsx`), e criada especificação completa `docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md` para captura automática de atividades do Microsoft Teams — inclui pesquisa de viabilidade (Graph API exige consentimento do TI da escola) e caminho recomendado (lembrete diário + importação por foto). Nenhum código do recurso v6.0 implementado — planejamento para a próxima conversa |
 
 ---
 
@@ -706,7 +719,7 @@ O Claude lê este MEMORY.md, identifica o próximo passo e pergunta se pode inic
 |---|---|
 | `MEMORY.md` | Fonte de verdade completa do projeto |
 | `MEMORY_CORE.md` | Estado operacional atual — "cérebro ativo" |
-| `SESSIONS/NNN.md` | Log individual de cada sessão |
+| `SESSIONS/NNN.md` | Log individual de cada sessão — **só existe até `016.md`** (Sessão 016, 2026-05-22); a partir da Sessão 017 o log passou a viver só em `cloud.md` (formato unificado `[Etapa X / Sessão Y]`), então esta pasta não é mais atualizada. Sessões 001–005 são o único registro detalhado dessas sessões; 006–016 se sobrepõem ao que `cloud.md` também registra |
 | `cloud.md` | Controle de etapas e continuidade entre conversas |
 | `CLAUDE.md` | Instruções automáticas de início e fim de sessão |
 

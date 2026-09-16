@@ -1,6 +1,6 @@
 # Banco de Dados — Tarefas Escolares
 
-Banco PostgreSQL hospedado no Supabase, com Row Level Security (RLS) em todas as tabelas de aplicação. Atualizado em 2026-07-27 para refletir o schema real de produção (migrations 001–011).
+Banco PostgreSQL hospedado no Supabase, com Row Level Security (RLS) em todas as tabelas de aplicação. Atualizado em 2026-09-16 para refletir o schema real de produção (migrations 001–013).
 
 ## Diagrama de Entidades (simplificado)
 
@@ -23,7 +23,9 @@ auth.users (Supabase)
      ├─── guardian_codes (1:N, ligada a guardians opcionalmente)
      │
      ├─── image_analysis_usage (1:N — log de tentativas)
-     └─── audio_analysis_usage (1:N — log de tentativas)
+     ├─── audio_analysis_usage (1:N — log de tentativas)
+     │
+     └─── avaliacoes (1:N) ──FK subject_id (opcional)──┘ subjects
 ```
 
 ## Tabelas
@@ -126,7 +128,7 @@ Ver `docs/V3_ESPECIFICACAO_MODULO_MESADA.md` para o modelo completo.
 
 Ver `docs/V4_ESPECIFICACAO_RELATORIO_RESPONSAVEL.md` para o fluxo completo.
 
-- **`guardians`** — 1 responsável por usuário (`UNIQUE(user_id)`). `status`: `pendente` \| `ativo` \| `removido`. `unsubscribe_token` identifica o link de saída no rodapé do e-mail, sem exigir login.
+- **`guardians`** — 1 responsável por usuário (`UNIQUE(user_id)`). `status`: `pendente` \| `ativo` \| `removido`. `unsubscribe_token` identifica o link de saída no rodapé do e-mail, sem exigir login. `nome` (migration `012`) — nome do responsável, usado na saudação do painel. `access_token` (migration `012`) — token do painel completo (`/responsavel?token=`), deliberadamente separado do `unsubscribe_token` (consequência de vazamento é diferente para cada um).
 - **`guardian_codes`** — código de 6 dígitos (só o **hash**, nunca texto puro) para cadastrar/editar/excluir o responsável. **RLS sem nenhuma policy** — deliberado: o cliente não pode ler nem escrever nada aqui, só a Edge Function via service role.
 - **`guardian_reports_log`** — 1 linha por `(guardian_id, referencia)` (ex: `"2026-07"`), evita reenvio duplicado no mesmo mês; guarda `status` (`enviado`/`falhou`) e o erro, se houver.
 
@@ -138,6 +140,26 @@ Ver `docs/V5_ESPECIFICACAO_IMPORTACAO_POR_IMAGEM.md` para o fluxo completo. Prov
 
 - **`image_analysis_usage`** / **`audio_analysis_usage`** — um registro por **tentativa** de análise (não por importação confirmada), com `sucesso boolean`. Sustentam o limite diário de 5 análises/usuário/modalidade (cotas independentes entre foto e áudio). Só leitura para o cliente.
 - Não guardam a imagem/áudio em si — isso vive no **Storage**, é apagado pelo cliente logo após a análise.
+
+---
+
+### Avaliações (agendamento de provas, Sessão 037 — migration `013`)
+
+Tabela `avaliacoes`: agendamento de provas/avaliações com conceito, independente da Mesada mas sincronizável com ela em código (não em banco — ver abaixo).
+
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `id` | UUID PK | Identificador |
+| `user_id` | UUID FK | Dono da avaliação |
+| `titulo` | TEXT | Título da avaliação |
+| `subject_id` | UUID? FK | Disciplina (nullable, `ON DELETE SET NULL`) |
+| `subject_name` | TEXT | Nome da disciplina (desnormalizado, mesmo padrão de `tasks`) |
+| `data` | DATE | Data da avaliação |
+| `conceito` | TEXT? | `MB` \| `B` \| `R` \| `I` — nullable (agendada sem nota ainda) |
+| `observacao` | TEXT? | Observações livres |
+| `created_at` / `updated_at` | TIMESTAMPTZ | Auto-gerenciados (trigger `set_updated_at`) |
+
+**Sincronização com a Mesada é feita em código, não em banco:** quando o usuário lança um `conceito` numa avaliação cuja disciplina também é uma `mesada_materia` (match por `subject_id`), o frontend (`AvaliacaoForm.tsx`) chama `MesadaContext.lancarNota()` — a mesma função que a própria Mesada usa — em vez de duplicar o cálculo de valor/limite de MB. Não existe FK nem trigger entre `avaliacoes` e `mesada_notas`.
 
 ---
 

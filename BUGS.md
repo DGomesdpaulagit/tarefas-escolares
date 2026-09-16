@@ -2,6 +2,8 @@
 
 Registro de bugs resolvidos e bugs conhecidos/pendentes.
 
+> ⚠️ **Nota de numeração (encontrada na revisão de documentação de 2026-09-16):** os IDs `BUG-016` e `BUG-017` foram usados duas vezes cada neste arquivo (uma vez perto do topo, referente a bugs de 2026-05-21, e de novo mais abaixo, referentes a bugs de 2026-05-28/Sessão 017). Os registros em si estão corretos — é só uma colisão de numeração. Mantidos como estão para não invalidar referências antigas; novos bugs devem usar `BUG-023` em diante (o próximo número livre).
+
 ---
 
 ## Bugs Resolvidos
@@ -134,17 +136,27 @@ Registro de bugs resolvidos e bugs conhecidos/pendentes.
 
 ## Bugs Conhecidos / Pendentes
 
-### BUG-013 — Express server inativo (`server/index.ts`)
+*(Nenhum pendente no momento — ver histórico abaixo. BUG-013 e BUG-014 foram movidos para "Resolvidos": ambos foram corrigidos em sessões posteriores sem que este arquivo fosse atualizado na hora.)*
+
+### BUG-013 — Express server inativo (`server/index.ts`) — ✅ Resolvido
 - **Severidade:** Baixa (não afeta o app)
-- **Descrição:** O arquivo `server/index.ts` existe mas não é usado. O app é puramente frontend (SPA). O servidor Express é código morto do template original.
-- **Status:** ⚠️ Conhecido — não impacta funcionalidade, pode ser removido futuramente
+- **Descrição:** O arquivo `server/index.ts` existia mas não era usado. O app é puramente frontend (SPA). O servidor Express era código morto do template original.
+- **Status:** ✅ Resolvido — `server/index.ts` e `shared/const.ts` removidos (Sessão 036, 2026-07-27), zero referências em todo o projeto confirmadas antes da remoção
 
 ---
 
-### BUG-014 — Filtros sem legendas visuais
+### BUG-014 — Filtros sem legendas visuais — ✅ Resolvido
 - **Severidade:** UX menor
-- **Descrição:** Os Select de filtro em `Tarefas.tsx` não têm labels acima deles — o usuário precisa abrir para saber o que cada um filtra.
-- **Status:** 🔜 Pendente (Fase 1)
+- **Descrição:** Os Select de filtro em `Tarefas.tsx` não tinham labels acima deles — o usuário precisava abrir para saber o que cada um filtrava.
+- **Status:** ✅ Resolvido — cada Select do painel de filtros em `Tarefas.tsx` hoje tem um `<span>` de legenda acima (Status/Prioridade/Disciplina/Ordenação). NÃO CONFIRMADO em qual sessão exata isso foi corrigido — não há commit específico registrado para essa mudança nos documentos revisados.
+
+---
+
+### BUG-023 — Importação por foto abria direto a câmera, sem opção de galeria — ✅ Resolvido
+- **Arquivo:** `client/src/components/ImportarImagemModal.tsx`
+- **Severidade:** UX média — impedia escolher uma foto já existente
+- **Descrição:** O input de arquivo tinha `capture="environment"`, que em navegadores mobile força abrir a câmera direto, sem oferecer a opção de escolher uma imagem da galeria.
+- **Status:** ✅ Resolvido (Sessão 037b, 2026-08-14 — commit `8de482e`) — atributo `capture` removido; nota de processo: o primeiro teste do usuário falhou porque a correção inicial não tinha sido commitada/enviada ainda, corrigido no push seguinte.
 
 ---
 
@@ -198,4 +210,4 @@ Registro de bugs resolvidos e bugs conhecidos/pendentes.
 
 ---
 
-*Atualizado em: 2026-07-22*
+*Atualizado em: 2026-09-16*

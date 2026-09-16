@@ -128,10 +128,13 @@ Todos os links relevantes do projeto organizados por categoria.
 |---------|-----------|
 | [cloud.md](./cloud.md) | Registro de continuidade entre sessões — lido automaticamente a cada conversa |
 | [MEMORY.md](./MEMORY.md) | Estado completo do projeto — referência principal entre sessões |
+| [MEMORY_CORE.md](./MEMORY_CORE.md) | Resumo operacional enxuto — "cérebro ativo" |
+| [DOCUMENTACAO_PROJETO.md](./DOCUMENTACAO_PROJETO.md) | Documentação oficial/central do projeto (visão de produto, não só técnica) |
 | [CLAUDE.md](./CLAUDE.md) | Instruções automáticas de início/fim de sessão |
 | [CHANGELOG.md](./CHANGELOG.md) | Histórico de versões (Keep a Changelog) |
 | [PROMPTS.md](./PROMPTS.md) | Prompts usados para construir o projeto |
 | [BUGS.md](./BUGS.md) | Bugs resolvidos e conhecidos |
+| [ideas.md](./ideas.md) | Exploração de identidade visual original (histórico — "Academic Dark" foi a escolhida) |
 | [LINKS.md](./LINKS.md) | Este arquivo |
 | [docs/ARQUITETURA.md](docs/ARQUITETURA.md) | Arquitetura técnica detalhada |
 | [docs/BANCO_DE_DADOS.md](docs/BANCO_DE_DADOS.md) | Esquema completo do banco |
@@ -142,7 +145,10 @@ Todos os links relevantes do projeto organizados por categoria.
 | [docs/V3_ESPECIFICACAO_MODULO_MESADA.md](docs/V3_ESPECIFICACAO_MODULO_MESADA.md) | Especificação: Mesada por Desempenho |
 | [docs/V4_ESPECIFICACAO_RELATORIO_RESPONSAVEL.md](docs/V4_ESPECIFICACAO_RELATORIO_RESPONSAVEL.md) | Especificação: relatório mensal ao responsável |
 | [docs/V5_ESPECIFICACAO_IMPORTACAO_POR_IMAGEM.md](docs/V5_ESPECIFICACAO_IMPORTACAO_POR_IMAGEM.md) | Especificação: importação por foto e áudio |
+| [docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md](docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md) | Especificação: integração com Microsoft Teams (planejada, não implementada) |
+
+> `SESSIONS/NNN.md` não está listado aqui porque parou de ser mantido após a Sessão 016 (2026-05-22) — o log de sessões vive só em `cloud.md` desde então.
 
 ---
 
-*Atualizado em: 2026-07-27*
+*Atualizado em: 2026-09-16*

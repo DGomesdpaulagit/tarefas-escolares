@@ -17,6 +17,8 @@ Cada item tem: o que fazer, por quê, e o nível de esforço aproximado. Quando 
 ### 1.1 Retirar por inteiro a aba de Mesada
 **O quê:** remover completamente o módulo de Mesada por Desempenho (`Mesada.tsx`, `MesadaContext`, `mesadaService`, tabelas `mesada_*`, item de menu, tutorial guiado que menciona a Mesada) da versão pública — não só desativar a feature flag.
 
+> ⚠️ **Atualização (Sessão 037, módulo Avaliações):** `AvaliacaoForm.tsx` importa `MesadaContext` diretamente (via `useContext`, de forma segura quando o provider não existe) para sincronizar o conceito lançado numa avaliação com a Mesada. Remover a Mesada por inteiro exige também remover esse trecho de sincronização em `AvaliacaoForm.tsx` — o resto do módulo Avaliações (agendamento, conceito, integração com a Agenda) é independente e não precisa ser removido.
+
 **Por quê:** é dado financeiro sensível de um menor de idade (valores de mesada calculados a partir do desempenho escolar). Foi implementado *só* para uso pessoal, com o pai do usuário como único destinatário autorizado — nunca teve consentimento ou desenho pensado para uso por terceiros.
 
 **Como (duas estratégias possíveis, decidir na hora):**

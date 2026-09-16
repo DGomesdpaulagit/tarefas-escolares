@@ -1,6 +1,6 @@
 # Arquitetura — Tarefas Escolares
 
-Atualizado em 2026-07-27 para refletir o estado atual do projeto (v2.1.0 + Mesada + i18n + relatório ao responsável + importação por IA).
+Atualizado em 2026-09-16 para refletir o estado atual do projeto (v2.1.0 + Mesada + i18n + relatório e painel do responsável + importação por IA + Avaliações + PWA offline).
 
 ## Visão Geral
 
@@ -40,6 +40,7 @@ Componentes de página, montados pelo roteador (`Wouter`). Consomem contexts, se
 | `Home` | Layout raiz autenticado: Sidebar + conteúdo |
 | `VisaoGeral` | Dashboard principal (landing pós-login): progresso, desempenho, próximos prazos |
 | `Tarefas` | Lista, busca, filtros, ordenação, CRUD |
+| `Avaliacoes` | Agendamento de provas/avaliações com conceito (MB/B/R/I), sincronizável com a Mesada |
 | `Disciplinas` | Catálogo visual de disciplinas |
 | `Agenda` | Calendário semanal/mensal |
 | `Metricas` | Gráficos e Perfil Inteligente |
@@ -47,6 +48,7 @@ Componentes de página, montados pelo roteador (`Wouter`). Consomem contexts, se
 | `Mesada` | Módulo de Mesada por Desempenho (atrás de feature flag) |
 | `Configuracoes` | Perfil, Acadêmico, Aparência, Notificações, Responsável |
 | `Descadastrar` | Página **pública** (sem auth) do link de saída do relatório mensal |
+| `PainelResponsavel` | Página **pública** (sem auth) do painel completo do responsável, `/responsavel?token=` (v4.1) |
 | `NotFound` | Página 404 |
 
 ### 2. Contexts (`contexts/`)
@@ -56,6 +58,7 @@ Estado global. Consomem services e expõem dados para a árvore de componentes.
 |---|---|
 | `AuthContext` | Sessão Supabase, usuário, métodos de auth |
 | `TarefasContext` | Lista de tarefas, filtros, métricas, CRUD |
+| `AvaliacoesContext` | Lista de avaliações agendadas, métricas, CRUD |
 | `DisciplinasContext` | CRUD de disciplinas |
 | `ArquivosContext` | Histórico de importações |
 | `MesadaContext` | Config/matérias/notas da Mesada (só quando a flag está ativa) |
@@ -76,7 +79,8 @@ Camada de acesso ao Supabase (tabelas, Storage, Edge Functions). Sem estado pró
 | `settingsService` | Configurações de notificação |
 | `notificationService` | Web Push (subscribe, notificações locais/teste) |
 | `mesadaService` | CRUD da Mesada |
-| `guardianService` | Cadastro/edição/exclusão do responsável (fluxo de código), histórico de relatórios |
+| `avaliacaoService` | CRUD de avaliações |
+| `guardianService` | Cadastro/edição/exclusão do responsável (fluxo de código), histórico de relatórios, geração do link do painel (v4.1) |
 | `imageImportService` / `audioImportService` | Upload para Storage + chamada da Edge Function de análise + limpeza do arquivo |
 
 ### 4. Componentes de IA/importação
@@ -94,10 +98,15 @@ Instância singleton do cliente Supabase (`@supabase/supabase-js`), usando as va
 | `guardian-request-code` | chamada do app | Gera e envia o código de verificação (cadastrar/editar/excluir responsável) |
 | `guardian-verify-code` | chamada do app | Valida o código e executa a operação em `guardians` |
 | `guardian-unsubscribe` | link público do e-mail | API do descadastro (sem auth) — a UI mora em `Descadastrar.tsx`, não na função (ver nota abaixo) |
+| `guardian-dashboard` | chamada pública (token) | v4.1 — devolve tarefas completas, métricas agregadas e mesada para o painel do responsável; autenticação é o próprio `access_token`, não uma conta |
 | `analisar-imagem-tarefas` | chamada do app | Baixa a foto do Storage, chama o Gemini, devolve tarefas candidatas |
 | `analisar-audio-tarefas` | chamada do app | Idem, para áudio |
 
 **Nota de infraestrutura importante:** o gateway do Supabase força `Content-Type: text/plain` + CSP `sandbox` em toda resposta de Edge Function — nenhuma delas pode servir HTML para um humano abrir diretamente. Por isso a página de descadastro vive no app (`/descadastrar`), e a função correspondente é só uma API JSON.
+
+## PWA e offline (`client/public/sw.js`)
+
+Service Worker (v3, Sessão 037) com duas responsabilidades: notificações Web Push (já existia) e cache para uso offline. Estratégia: precache do app shell (`/`, manifest, ícones) na instalação, e `stale-while-revalidate` para assets estáticos em runtime. Cobre "abrir o app sem internet e ver o último estado carregado" — **não** inclui fila de escrita offline (criar/editar tarefa sem conexão e sincronizar depois), que fica fora de escopo por enquanto.
 
 ## Fluxo de Autenticação
 

@@ -359,4 +359,23 @@ inovações ou ideia de nova versão ou passo. Faça a limpa.
 
 ---
 
-*Atualizado em: 2026-07-22*
+### P — "Tarefas Escolares 5.0" e planejamento v6.0 (Sessões 037/037b, 2026-08-08/14)
+
+**Contexto:** continuação do projeto depois da Mesada/i18n/v4.0/v5.0. Usuário trouxe três pedidos de uma vez: PWA offline, agendamento de provas conectado à Mesada, e reclamação de que a sidebar estava sobrecarregada.
+
+**Prompt de planejamento visual (pedido explícito antes de codar):** o usuário pediu para ver mockups da sidebar nova antes de qualquer implementação — resultou em dois mockups interativos na conversa, o primeiro corrigido pelo próprio usuário por exagerar o problema real (não era excesso de itens, era altura de tela curta cortando o menu).
+
+**Resultado:** PWA offline (`sw.js` v3), módulo Avaliações (migration `013`, sincronizado com `MesadaContext.lancarNota()` em vez de duplicar cálculo), sidebar com rolagem interna e sem os filtros duplicados.
+
+**Prompt de planejamento para outra conversa (Sessão 037b):**
+```
+Quero que agora você automatize, vou iniciar o 6.0 numa nova conversa.
+Quero que já deixe tudo documentado, porque quero que quando chegar uma
+nova atribuição ou uma nova notificação dentro do Teams [...] já fique
+salvo dentro do aplicativo pra não perder nada.
+```
+**Resultado:** pesquisa de viabilidade (Microsoft Graph Education API exige consentimento do TI da escola) documentada em `docs/V6_ESPECIFICACAO_INTEGRACAO_TEAMS.md`, com um caminho alternativo recomendado que não depende de aprovação da escola. Nenhum código implementado — planejamento puro, para a próxima conversa decidir o caminho e confirmar detalhes antes de codar.
+
+---
+
+*Atualizado em: 2026-09-16*
