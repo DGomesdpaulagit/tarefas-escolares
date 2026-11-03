@@ -137,6 +137,7 @@ Todos os links relevantes do projeto organizados por categoria.
 | [ideas.md](./ideas.md) | Exploração de identidade visual original (histórico — "Academic Dark" foi a escolhida) |
 | [LINKS.md](./LINKS.md) | Este arquivo |
 | [docs/ARQUITETURA.md](docs/ARQUITETURA.md) | Arquitetura técnica detalhada |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Guia de estilo/interface (cores, fontes, componentes) — referência para replicar o visual em outros projetos |
 | [docs/BANCO_DE_DADOS.md](docs/BANCO_DE_DADOS.md) | Esquema completo do banco |
 | [docs/DEPLOY.md](docs/DEPLOY.md) | Guia de deploy e CI/CD |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Roadmap por fases |
