@@ -14,10 +14,62 @@ import OfertaTourModal, { OFERTA_TOUR_FLAG_KEY } from "@/components/OfertaTourMo
 import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTarefas } from "@/contexts/TarefasContext";
+import { useAvaliacoes } from "@/contexts/AvaliacoesContext";
 import { useTour } from "@/contexts/TourContext";
 import { useIdioma } from "@/contexts/LanguageContext";
 import { MESADA_MODULE_ENABLED } from "@/lib/featureFlags";
 import type { DicionarioChave } from "@/lib/i18n";
+import type { Avaliacao, Tarefa } from "@/types";
+import TarefaForm from "@/components/TarefaForm";
+import AvaliacaoForm from "@/components/AvaliacaoForm";
+
+/**
+ * Deep link de outros apps (ex: cartão "Hoje" do AproLife): abre direto o
+ * modal de edição de uma tarefa/avaliação específica via
+ * ?abrirTarefa=<id> ou ?abrirAvaliacao=<id> na URL. Limpa o parâmetro da URL
+ * assim que processa, pra não reabrir sozinho num recarregamento.
+ */
+function DeepLinkHandler() {
+  const { tarefas, carregando: carregandoTarefas } = useTarefas();
+  const { avaliacoes, carregando: carregandoAvaliacoes } = useAvaliacoes();
+  const [tarefaParaAbrir, setTarefaParaAbrir] = useState<Tarefa | null>(null);
+  const [avaliacaoParaAbrir, setAvaliacaoParaAbrir] = useState<Avaliacao | null>(null);
+  const [processado, setProcessado] = useState(false);
+
+  useEffect(() => {
+    if (processado || carregandoTarefas || carregandoAvaliacoes) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const idTarefa = params.get("abrirTarefa");
+    const idAvaliacao = params.get("abrirAvaliacao");
+
+    if (idTarefa) {
+      const encontrada = tarefas.find((t) => t.id === idTarefa);
+      if (encontrada) setTarefaParaAbrir(encontrada);
+    }
+    if (idAvaliacao) {
+      const encontrada = avaliacoes.find((a) => a.id === idAvaliacao);
+      if (encontrada) setAvaliacaoParaAbrir(encontrada);
+    }
+
+    if (idTarefa || idAvaliacao) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("abrirTarefa");
+      url.searchParams.delete("abrirAvaliacao");
+      window.history.replaceState({}, "", url.toString());
+    }
+    setProcessado(true);
+  }, [processado, carregandoTarefas, carregandoAvaliacoes, tarefas, avaliacoes]);
+
+  return (
+    <>
+      {tarefaParaAbrir && <TarefaForm tarefa={tarefaParaAbrir} onClose={() => setTarefaParaAbrir(null)} />}
+      {avaliacaoParaAbrir && (
+        <AvaliacaoForm avaliacao={avaliacaoParaAbrir} onClose={() => setAvaliacaoParaAbrir(null)} />
+      )}
+    </>
+  );
+}
 
 const PAGINA_CHAVES: Record<string, DicionarioChave> = {
   "visao-geral": "nav.visaoGeral",
@@ -152,6 +204,7 @@ export default function Home() {
 
       <TourOverlay />
       {mostrarOfertaTour && <OfertaTourModal onFechar={() => setMostrarOfertaTour(false)} />}
+      <DeepLinkHandler />
     </div>
   );
 }

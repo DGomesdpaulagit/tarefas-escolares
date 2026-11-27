@@ -8,6 +8,14 @@ Versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Adicionado (Etapa 21 / Sessão 038 — 2026-11-27) — Integração com o AproLife (leitura ao vivo)
+Segundo app pessoal do usuário (AproLife) vai mostrar um cartão "Hoje" com tarefas/avaliações daqui, sem copiar dados. Decisões fechadas em conversa cruzada entre os dois Claudes, mediada pelo usuário.
+
+- **Campo "entregue"** (`tasks.entregue_em`, migration `014`) — independente de "concluída". Botão próprio no `TarefaForm`, badge no `TarefaCard`.
+- **Deep link de edição** — `?abrirTarefa=<id>` / `?abrirAvaliacao=<id>` na URL abre o modal de edição direto ao carregar (`Home.tsx`).
+- **Edge Function pública `aprolife-hoje`** — leitura ao vivo (tarefas, avaliações, disciplinas) autenticada por token longo e aleatório (`profiles.aprolife_access_token`), mesmo padrão do `guardian-dashboard` (v4.1). Testada com token real e com token inválido (404).
+- **Aba "Integrações" em Configurações** — copia o link de leitura pra colar no AproLife.
+
 ### Documentação (Etapa 20 / Sessão 037c — 2026-09-16) — revisão completa, sem mudança de código
 Auditoria de toda a documentação do projeto contra o estado real do código. Principais correções: `MEMORY.md` tinha seções congeladas desde ~Sessão 17 (marcadas como históricas, com nota apontando pra fonte atual); `DOCUMENTACAO_PROJETO.md` tinha cabeçalho contraditório (branch `v3-mesada-pessoal` citada como ativa, mesclada em `main` há meses); `docs/BANCO_DE_DADOS.md` não documentava a tabela `avaliacoes` nem colunas novas de `guardians`; `BUGS.md` tinha 2 bugs corrigidos ainda marcados como pendentes. Nenhum código alterado — só `.md`.
 

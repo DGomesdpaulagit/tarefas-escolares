@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import React from "react";
-import { Camera, Loader2, Save, User, Bell, Palette, GraduationCap, Languages, Check, HelpCircle, MailCheck } from "lucide-react";
+import { Camera, Loader2, Save, User, Bell, Palette, GraduationCap, Languages, Check, HelpCircle, MailCheck, Copy, Share2 } from "lucide-react";
 import ResponsavelPainel from "@/components/ResponsavelPainel";
 import type { Perfil } from "@/types";
 import { settingsService } from "@/services/settingsService";
@@ -19,7 +19,7 @@ import { useTour } from "@/contexts/TourContext";
 import { useIdioma } from "@/contexts/LanguageContext";
 import { ehIdiomaValido } from "@/lib/i18n";
 
-type Aba = "perfil" | "academico" | "tema" | "notificacoes" | "responsavel";
+type Aba = "perfil" | "academico" | "tema" | "notificacoes" | "responsavel" | "integracoes";
 
 const ANOS_ESCOLARES = [
   "6º Ano",
@@ -87,6 +87,7 @@ export default function Configuracoes() {
             { id: "tema", label: t("config.abaTema"), icon: Palette },
             { id: "notificacoes", label: t("config.abaNotificacoes"), icon: Bell },
             { id: "responsavel", label: t("config.abaResponsavel"), icon: MailCheck },
+            { id: "integracoes", label: t("config.abaIntegracoes"), icon: Share2 },
           ] as const).map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -129,6 +130,7 @@ export default function Configuracoes() {
           {abaAtiva === "tema" && <AbaTema />}
           {abaAtiva === "notificacoes" && <AbaNotificacoes userId={user?.id} />}
           {abaAtiva === "responsavel" && <ResponsavelPainel userId={user?.id} />}
+          {abaAtiva === "integracoes" && <AbaIntegracoes userId={user?.id} />}
         </div>
       </div>
     </div>
@@ -775,6 +777,77 @@ function AbaAcademico({ userId }: { userId?: string }) {
         {salvando ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
         {t("config.salvarPreferencias")}
       </Button>
+    </div>
+  );
+}
+
+// ============================================================
+// Aba: Integrações (leitura ao vivo por outros apps, ex: AproLife)
+// ============================================================
+
+function AbaIntegracoes({ userId }: { userId?: string }) {
+  const { t } = useIdioma();
+  const [token, setToken] = useState<string | null>(null);
+  const [carregando, setCarregando] = useState(true);
+  const [copiado, setCopiado] = useState(false);
+
+  useEffect(() => {
+    if (!userId) return;
+    profileService.get(userId).then((p) => {
+      setToken(p?.aprolife_access_token ?? null);
+      setCarregando(false);
+    });
+  }, [userId]);
+
+  const url = token
+    ? `https://qnrrgkicsjdbrwhjelqn.supabase.co/functions/v1/aprolife-hoje?token=${token}`
+    : "";
+
+  const copiar = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2000);
+    } catch {
+      toast.error(t("config.integracoesErroCopiar"));
+    }
+  };
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white font-['Space_Grotesk']">
+          {t("config.abaIntegracoes")}
+        </h2>
+        <p className="text-slate-500 text-sm mt-1">{t("config.integracoesDescricao")}</p>
+      </div>
+
+      <div className="bg-[var(--bg-card)] border border-white/8 rounded-xl p-5 space-y-3">
+        <Label className="text-slate-300 text-sm">{t("config.integracoesLinkLabel")}</Label>
+        {carregando ? (
+          <Loader2 size={16} className="animate-spin text-amber-400" />
+        ) : token ? (
+          <div className="flex gap-2">
+            <Input
+              readOnly
+              value={url}
+              onFocus={(e) => e.currentTarget.select()}
+              className="bg-white/5 border-white/10 text-slate-400 text-xs font-mono"
+            />
+            <Button
+              onClick={copiar}
+              variant="outline"
+              className="border-white/10 bg-transparent text-slate-700 dark:text-slate-300 hover:bg-white/10 h-9 px-3 shrink-0 gap-1.5"
+            >
+              {copiado ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+              {copiado ? t("config.integracoesCopiado") : t("config.integracoesCopiar")}
+            </Button>
+          </div>
+        ) : (
+          <p className="text-sm text-red-400">{t("config.integracoesErroToken")}</p>
+        )}
+        <p className="text-xs text-slate-500">{t("config.integracoesAviso")}</p>
+      </div>
     </div>
   );
 }

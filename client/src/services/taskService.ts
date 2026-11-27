@@ -1,7 +1,7 @@
 import { supabase } from "@/supabase/client";
 import type { Tarefa } from "@/types";
 
-type TarefaInsert = Omit<Tarefa, "id" | "created_at" | "updated_at" | "completed_at">;
+type TarefaInsert = Omit<Tarefa, "id" | "created_at" | "updated_at" | "completed_at" | "entregue_em">;
 type TarefaUpdate = Partial<Omit<Tarefa, "id" | "user_id" | "created_at">>;
 
 export const taskService = {

@@ -11,7 +11,7 @@ import {
   getMateriaEmoji,
   labelDiasRestantes,
 } from "@/lib/tarefasData";
-import { AlertTriangle, Calendar, Clock, ExternalLink, Pencil, Trash2, XCircle } from "lucide-react";
+import { AlertTriangle, Calendar, Clock, ExternalLink, Pencil, Send, Trash2, XCircle } from "lucide-react";
 import { useState } from "react";
 import TarefaForm from "./TarefaForm";
 import { toast } from "sonner";
@@ -196,6 +196,16 @@ export default function TarefaCard({ tarefa, index }: TarefaCardProps) {
                 {tarefa.sector && (
                   <span className="text-xs px-2 py-0.5 rounded-full bg-white/5 text-slate-400 border border-white/10">
                     {tarefa.sector}
+                  </span>
+                )}
+
+                {tarefa.entregue_em && (
+                  <span
+                    className="text-xs px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1 bg-blue-500/10 text-blue-400 border border-blue-500/30"
+                    title={t("tarefaCard.entregueDesde")}
+                  >
+                    <Send size={10} aria-hidden="true" />
+                    {t("tarefaCard.entregue")}
                   </span>
                 )}
 

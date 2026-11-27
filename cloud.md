@@ -12,8 +12,38 @@ Lido automaticamente no início de cada nova conversa.
 
 ---
 
-## ETAPA ATUAL: Etapa 20 - "Tarefas Escolares 5.0" (PWA offline + Avaliações + sidebar) + planejamento v6.0 (Teams) + auditoria de documentação
-## SESSÃO ATUAL: [Sessão 037c] - Revisão completa da documentação (sem mudança de código) ✅ CONCLUÍDA
+## ETAPA ATUAL: Etapa 21 - Integração com o AproLife (cartão "Hoje" de leitura ao vivo)
+## SESSÃO ATUAL: [Sessão 038] - Campo "entregue", deep link de edição e Edge Function pública aprolife-hoje ✅ CONCLUÍDA
+
+---
+
+## [Etapa 21 / Sessão 038] - Integração com o AproLife: campo "entregue", deep link e leitura ao vivo
+**Data:** 2026-11-27
+**Branch:** `main`
+**Status:** ✅ Concluída
+
+### Contexto
+O usuário está construindo um segundo app pessoal, o **AproLife** (catálogo de vida: calendário, finanças, estudos etc., onde também mora o assistente "Jarvis"), numa conversa separada com outro Claude. Ele mediou uma troca de mensagens entre os dois Claudes pra decidir como um cartão "Hoje" do AproLife mostraria tarefas/avaliações do Tarefas Escolares **ao vivo, sem copiar dados**. Depois de uma rodada de perguntas técnicas (respondidas só com leitura de código, sem implementar nada ainda), o usuário fechou 3 decisões e pediu para implementar nesta sessão.
+
+### O que foi implementado
+1. **Campo "entregue" nas tarefas** (`tasks.entregue_em timestamptz`, nullable) — independente de "concluída". Motivação do usuário: ele pode concluir uma atividade de caderno em casa mas só entregar na aula seguinte; sem esse campo, o Jarvis não teria como lembrá-lo "ainda não entregou isso". Botão próprio no `TarefaForm` ("Marcar como entregue"/"Desmarcar entrega"), separado do botão de concluir; `alternarEntrega()` novo em `TarefasContext`; badge azul "Entregue" no `TarefaCard` quando presente.
+2. **Deep link de edição** — `Home.tsx` ganhou `DeepLinkHandler`, que lê `?abrirTarefa=<id>` ou `?abrirAvaliacao=<id>` da URL ao carregar, abre o `TarefaForm`/`AvaliacaoForm` direto (sem precisar navegar manualmente até o item) e limpa o parâmetro da URL depois. Como o app não tem rotas de verdade (roteamento é só estado local em `Home`), a implementação ficou isolada num componente no topo de `Home`, sem mexer nas páginas `Tarefas`/`Avaliacoes`. Funciona também pra usuário deslogado: como nada no fluxo de login toca a URL, o parâmetro sobrevive Welcome → Login → Home normalmente, sem precisar de lógica extra de "retornar depois do login".
+3. **Edge Function pública `aprolife-hoje`** (`verify_jwt=false`) — mesmo padrão de segurança do `guardian-dashboard` (v4.1): autenticação é um token longo e aleatório (`profiles.aprolife_access_token`, migration `014`, `UNIQUE`), não uma sessão/JWT. Devolve disciplinas (cor/emoji), tarefas (tudo que não está "concluída E entregue", com `status_efetivo` já calculado) e avaliações do usuário dono do token. **Testado de ponta a ponta:** token válido retornou dados reais; token inválido retornou 404 sem vazar nada.
+4. **Aba "Integrações" em Configurações** — mostra o link de leitura (`.../aprolife-hoje?token=...`) com botão de copiar, no mesmo padrão visual do "copiar link do painel" do responsável. O token nunca foi colado no chat — só manipulado via SQL/Edge Function e exposto ao usuário pela própria UI.
+
+### Decisões registradas (vieram prontas do usuário, mediando as duas conversas)
+- Provas ficam em grupo separado, em cima, violeta `#a78bfa` com bandeira — o AproLife replica o mesmo padrão visual já usado na Agenda daqui.
+- Tarefa com `sector` contendo "avaliação" também ganha a marca de prova do lado do AproLife (decisão de UI do AproLife, não precisa de mudança aqui).
+- Cores de disciplina usadas pelo AproLife são as mesmas já salvas em `subjects.color` — sem duplicar paleta.
+- Formato do deep link decidido pelo usuário: `?abrirTarefa=<id>` / `?abrirAvaliacao=<id>`.
+
+### Verificação feita
+- `npm run build` — 0 erros TS
+- `curl` direto na Edge Function com token real (retornou JSON correto) e com token inválido (404, sem dados)
+- Não foi possível testar o deep link nem a aba Integrações logado no navegador (login fora do que a IA pode fazer sozinha) — build + revisão de código são a verificação disponível
+
+### Próximo passo
+Nenhum obrigatório do lado do Tarefas Escolares. Esperando o usuário confirmar do lado do AproLife que a leitura ao vivo funciona consumindo `aprolife-hoje`.
 
 ---
 

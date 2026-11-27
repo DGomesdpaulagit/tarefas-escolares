@@ -14,7 +14,7 @@ import { useDisciplinas } from "@/contexts/DisciplinasContext";
 import { soundService } from "@/services/soundService";
 import { MATERIAS_PADRAO, SETORES, ORIGENS, getMateriaEmoji, getStatusEfetivo } from "@/lib/tarefasData";
 import type { Tarefa, PrioridadeTarefa, StatusTarefa } from "@/types";
-import { Loader2, Trash2, X, CheckCircle2 } from "lucide-react";
+import { Loader2, Trash2, X, CheckCircle2, Send } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useIdioma } from "@/contexts/LanguageContext";
@@ -44,13 +44,14 @@ const STATUS_OPTIONS: StatusTarefa[] = [
 const PRIORIDADE_OPTIONS: PrioridadeTarefa[] = ["Alta", "Média", "Baixa"];
 
 export default function TarefaForm({ tarefa, initialDueDate, initial, onSalvou, onClose }: TarefaFormProps) {
-  const { adicionarTarefa, atualizarTarefa, removerTarefa, toggleConcluida } = useTarefas();
+  const { adicionarTarefa, atualizarTarefa, removerTarefa, toggleConcluida, alternarEntrega } = useTarefas();
   const { disciplinas } = useDisciplinas();
   const { t } = useIdioma();
   const isEdicao = !!tarefa;
   const statusEfetivo = tarefa ? getStatusEfetivo(tarefa) : null;
   const podeConcluir = isEdicao && statusEfetivo !== "Passou do Prazo";
   const estaConcluida = statusEfetivo === "Concluída";
+  const estaEntregue = !!tarefa?.entregue_em;
 
   // Combina disciplinas cadastradas + padrões não cadastradas (com emojis)
   const opcoesDisciplina = (() => {
@@ -80,6 +81,7 @@ export default function TarefaForm({ tarefa, initialDueDate, initial, onSalvou, 
   const [confirmandoRemocao, setConfirmandoRemocao] = useState(false);
   const [removendo, setRemovendo] = useState(false);
   const [alternandoConclusao, setAlternandoConclusao] = useState(false);
+  const [alternandoEntrega, setAlternandoEntrega] = useState(false);
 
   const handleRemover = async () => {
     if (!tarefa) return;
@@ -122,6 +124,19 @@ export default function TarefaForm({ tarefa, initialDueDate, initial, onSalvou, 
       toast.error(t("tarefaForm.erroAtualizar"));
     } finally {
       setAlternandoConclusao(false);
+    }
+  };
+
+  const handleAlternarEntrega = async () => {
+    if (!tarefa) return;
+    setAlternandoEntrega(true);
+    try {
+      await alternarEntrega(tarefa.id);
+      toast.success(estaEntregue ? t("tarefaForm.toastEntregaDesfeita") : t("tarefaForm.toastEntregue"));
+    } catch {
+      toast.error(t("tarefaForm.erroAtualizar"));
+    } finally {
+      setAlternandoEntrega(false);
     }
   };
 
@@ -361,6 +376,28 @@ export default function TarefaForm({ tarefa, initialDueDate, initial, onSalvou, 
                 <CheckCircle2 size={14} />
               )}
               {estaConcluida ? t("tarefaForm.marcarPendente") : t("tarefaForm.marcarConcluida")}
+            </Button>
+          )}
+
+          {/* Entrega — independente de concluída: dá pra já ter feito mas ainda não ter entregue */}
+          {isEdicao && (
+            <Button
+              type="button"
+              onClick={handleAlternarEntrega}
+              disabled={alternandoEntrega || salvando || removendo || alternandoConclusao}
+              variant="outline"
+              className={`w-full gap-2 ${
+                estaEntregue
+                  ? "border-slate-500/40 text-slate-400 hover:bg-white/5 bg-transparent"
+                  : "border-blue-500/40 text-blue-400 hover:bg-blue-500/10 bg-transparent"
+              }`}
+            >
+              {alternandoEntrega ? (
+                <Loader2 size={14} className="animate-spin" />
+              ) : (
+                <Send size={14} />
+              )}
+              {estaEntregue ? t("tarefaForm.marcarNaoEntregue") : t("tarefaForm.marcarEntregue")}
             </Button>
           )}
 

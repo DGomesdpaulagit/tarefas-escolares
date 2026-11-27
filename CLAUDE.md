@@ -163,3 +163,15 @@ Integrações externas via Edge Function (secrets no painel do Supabase, nunca n
 O Vault do Obsidian aponta para a raiz deste projeto.
 Atualizar qualquer `.md` aqui = atualiza automaticamente o Obsidian via Obsidian Git plugin.
 Não é necessária nenhuma ação extra — o sync é automático.
+
+---
+
+## 🧠 CÉREBRO DO JARVIS — ÚLTIMO PASSO DA ROTINA DE FIM DE SESSÃO (adicionado em 22/11/2026)
+
+Depois de concluir TODOS os passos acima, atualize em **resumo** (não copie documentação) o Cérebro do Jarvis (`C:\Users\HP\Desktop\DAVI\CEREBRO_JARVIS`):
+1. `PROJETOS\tarefas-escolares.md`: status, decisões novas, pendências e ideias, com o caminho para a documentação oficial deste projeto (`cloud.md`, `MEMORY.md`).
+2. `03_PENDENCIAS_E_PROXIMOS_PASSOS.md`: pendências novas ou resolvidas deste projeto.
+3. `PROGRESSO\TRAJETORIA.md`: só se o status do projeto mudou.
+
+Diga ao Davi o que atualizou. Se não conseguir acessar o cérebro, liste o que ficou por registrar.
+Limites: nunca ler nem mexer na área Restrita nem no cofre de chaves do Notion; a fonte oficial é esta pasta, não o cérebro; só remover algo com confirmação do Davi.

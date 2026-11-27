@@ -19,6 +19,7 @@ export interface Tarefa {
   link: string | null;
   sector: string | null;
   origin: string | null;
+  entregue_em: string | null;
 }
 
 export interface Materia {
@@ -40,6 +41,7 @@ export interface Perfil {
   theme: string;
   school_year: string | null;
   onboarding_completed: boolean;
+  aprolife_access_token: string;
   created_at: string;
   updated_at: string;
 }

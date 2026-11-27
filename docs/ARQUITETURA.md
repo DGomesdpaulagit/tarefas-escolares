@@ -1,6 +1,6 @@
 # Arquitetura — Tarefas Escolares
 
-Atualizado em 2026-09-16 para refletir o estado atual do projeto (v2.1.0 + Mesada + i18n + relatório e painel do responsável + importação por IA + Avaliações + PWA offline).
+Atualizado em 2026-11-27 para refletir o estado atual do projeto (v2.1.0 + Mesada + i18n + relatório e painel do responsável + importação por IA + Avaliações + PWA offline + integração de leitura ao vivo com o AproLife).
 
 ## Visão Geral
 
@@ -99,10 +99,15 @@ Instância singleton do cliente Supabase (`@supabase/supabase-js`), usando as va
 | `guardian-verify-code` | chamada do app | Valida o código e executa a operação em `guardians` |
 | `guardian-unsubscribe` | link público do e-mail | API do descadastro (sem auth) — a UI mora em `Descadastrar.tsx`, não na função (ver nota abaixo) |
 | `guardian-dashboard` | chamada pública (token) | v4.1 — devolve tarefas completas, métricas agregadas e mesada para o painel do responsável; autenticação é o próprio `access_token`, não uma conta |
+| `aprolife-hoje` | chamada pública (token) | Leitura ao vivo para o cartão "Hoje" do AproLife (outro app pessoal do usuário) — disciplinas, tarefas e avaliações; autenticação é `profiles.aprolife_access_token`, mesmo padrão do `guardian-dashboard` |
 | `analisar-imagem-tarefas` | chamada do app | Baixa a foto do Storage, chama o Gemini, devolve tarefas candidatas |
 | `analisar-audio-tarefas` | chamada do app | Idem, para áudio |
 
 **Nota de infraestrutura importante:** o gateway do Supabase força `Content-Type: text/plain` + CSP `sandbox` em toda resposta de Edge Function — nenhuma delas pode servir HTML para um humano abrir diretamente. Por isso a página de descadastro vive no app (`/descadastrar`), e a função correspondente é só uma API JSON.
+
+## Deep link de edição (`?abrirTarefa=<id>` / `?abrirAvaliacao=<id>`)
+
+O app não tem rotas por item (roteamento é só estado local dentro de `Home.tsx`), mas suporta abrir o modal de edição de uma tarefa ou avaliação específica direto ao carregar, via query string na URL — usado pelo botão "Abrir no Tarefas Escolares" de outros apps pessoais (ex: AproLife). Implementado em `DeepLinkHandler` (componente interno de `Home.tsx`): lê o parâmetro no mount, espera os contexts carregarem, abre o form correspondente e limpa o parâmetro da URL (`history.replaceState`). Funciona também para quem ainda não logou — como nada no fluxo de login toca a URL, o parâmetro sobrevive à tela de Welcome/Login normalmente.
 
 ## PWA e offline (`client/public/sw.js`)
 

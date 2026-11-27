@@ -1,6 +1,6 @@
 # Banco de Dados — Tarefas Escolares
 
-Banco PostgreSQL hospedado no Supabase, com Row Level Security (RLS) em todas as tabelas de aplicação. Atualizado em 2026-09-16 para refletir o schema real de produção (migrations 001–013).
+Banco PostgreSQL hospedado no Supabase, com Row Level Security (RLS) em todas as tabelas de aplicação. Atualizado em 2026-11-27 para refletir o schema real de produção (migrations 001–014).
 
 ## Diagrama de Entidades (simplificado)
 
@@ -44,6 +44,7 @@ Dados do perfil estendido do usuário.
 | `theme` | TEXT | Tema (`dark`, `light`), default `dark` |
 | `school_year` | TEXT? | Ano/série escolar |
 | `onboarding_completed` | BOOLEAN | Se já passou pelo onboarding, default `false` |
+| `aprolife_access_token` | TEXT UNIQUE | Migration `014` — token de leitura ao vivo para o AproLife (outro app pessoal), gerado automaticamente por usuário. Autentica a Edge Function `aprolife-hoje` — não é uma sessão/JWT |
 | `created_at` / `updated_at` | TIMESTAMPTZ | Auto-gerenciados |
 
 ### `subjects`
@@ -74,6 +75,7 @@ Tarefas escolares — a tabela central do app.
 | `progress` | INTEGER | 0–100 (%) |
 | `due_date` | DATE? | Data de entrega |
 | `notes` / `link` / `sector` / `origin` | TEXT? | Campos opcionais |
+| `entregue_em` | TIMESTAMPTZ? | Migration `014` — quando a tarefa foi fisicamente/digitalmente entregue, **independente** de `status = 'Concluída'`. Opcional, nullable; quem não usa não é afetado |
 | `created_at` / `updated_at` / `completed_at` | TIMESTAMPTZ | Auto-gerenciados |
 
 `getStatusEfetivo()` no cliente (`lib/tarefasData.ts`) projeta "Passou do Prazo" em tempo real sem depender do valor persistido — é a lógica de referência reaproveitada pela Edge Function do relatório mensal.

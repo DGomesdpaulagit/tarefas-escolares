@@ -1,6 +1,6 @@
 import type { Tarefa, StatusTarefa, PrioridadeTarefa } from "@/types";
 
-type TarefaRaw = Omit<Tarefa, "id" | "user_id" | "created_at" | "updated_at" | "completed_at">;
+type TarefaRaw = Omit<Tarefa, "id" | "user_id" | "created_at" | "updated_at" | "completed_at" | "entregue_em">;
 
 const STATUS_VALIDOS: StatusTarefa[] = ["Concluída", "Não iniciada", "Em Andamento", "Passou do Prazo"];
 const PRIORIDADE_VALIDA: PrioridadeTarefa[] = ["Alta", "Média", "Baixa"];

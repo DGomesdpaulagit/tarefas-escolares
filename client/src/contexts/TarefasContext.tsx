@@ -6,7 +6,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { diasAteVencimento, isExpirada, getStatusEfetivo } from "@/lib/tarefasData";
 import type { Tarefa, FiltrosTarefas, MetricasTarefas, PrioridadeTarefa, StatusTarefa } from "@/types";
 
-type TarefaInsert = Omit<Tarefa, "id" | "created_at" | "updated_at" | "completed_at">;
+type TarefaInsert = Omit<Tarefa, "id" | "created_at" | "updated_at" | "completed_at" | "entregue_em">;
 type TarefaUpdate = Partial<Omit<Tarefa, "id" | "user_id" | "created_at">>;
 
 interface TarefasContextValue {
@@ -19,6 +19,7 @@ interface TarefasContextValue {
   atualizarTarefa: (id: string, t: TarefaUpdate) => Promise<void>;
   removerTarefa: (id: string) => Promise<void>;
   toggleConcluida: (id: string) => Promise<void>;
+  alternarEntrega: (id: string) => Promise<void>;
   limparTodas: () => Promise<void>;
   recarregar: () => Promise<void>;
   metricas: MetricasTarefas;
@@ -160,6 +161,18 @@ export function TarefasProvider({ children }: { children: React.ReactNode }) {
     setTarefas((prev) => prev.map((t) => (t.id === id ? atualizada : t)));
   };
 
+  // Independente de "concluída" — permite marcar que a atividade já foi
+  // fisicamente/digitalmente entregue, mesmo quando isso acontece depois
+  // (ex: tarefa de caderno feita em casa, entregue só na próxima aula).
+  const alternarEntrega = async (id: string) => {
+    const tarefa = tarefas.find((t) => t.id === id);
+    if (!tarefa) return;
+    const atualizada = await taskService.update(id, {
+      entregue_em: tarefa.entregue_em ? null : new Date().toISOString(),
+    });
+    setTarefas((prev) => prev.map((t) => (t.id === id ? atualizada : t)));
+  };
+
   const total = tarefas.length;
   const concluidas = tarefas.filter((t) => getStatusEfetivo(t) === "Concluída").length;
   const emAndamento = tarefas.filter((t) => getStatusEfetivo(t) === "Em Andamento").length;
@@ -189,6 +202,7 @@ export function TarefasProvider({ children }: { children: React.ReactNode }) {
         atualizarTarefa,
         removerTarefa,
         toggleConcluida,
+        alternarEntrega,
         limparTodas,
         recarregar,
         metricas: {
