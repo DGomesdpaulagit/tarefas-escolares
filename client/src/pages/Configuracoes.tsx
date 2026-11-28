@@ -794,13 +794,13 @@ function AbaIntegracoes({ userId }: { userId?: string }) {
   useEffect(() => {
     if (!userId) return;
     profileService.get(userId).then((p) => {
-      setToken(p?.aprolife_access_token ?? null);
+      setToken(p?.drop_access_token ?? null);
       setCarregando(false);
     });
   }, [userId]);
 
   const url = token
-    ? `https://qnrrgkicsjdbrwhjelqn.supabase.co/functions/v1/aprolife-hoje?token=${token}`
+    ? `https://qnrrgkicsjdbrwhjelqn.supabase.co/functions/v1/drop-hoje?token=${token}`
     : "";
 
   const copiar = async () => {

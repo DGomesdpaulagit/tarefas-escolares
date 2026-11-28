@@ -41,7 +41,7 @@ export interface Perfil {
   theme: string;
   school_year: string | null;
   onboarding_completed: boolean;
-  aprolife_access_token: string;
+  drop_access_token: string;
   created_at: string;
   updated_at: string;
 }
