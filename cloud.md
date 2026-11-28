@@ -20,7 +20,7 @@ Lido automaticamente no início de cada nova conversa.
 ## [Etapa 22 / Sessão 039] - Nomes técnicos da integração trocados de AProLife para Drop
 **Data:** 2026-11-28
 **Branch:** `main`
-**Status:** ✅ Concluída (falta só o Davi apagar `aprolife-hoje` no painel do Supabase)
+**Status:** ✅ Concluída
 
 ### O que foi pedido
 O app pessoal AProLife foi renomeado para Drop (o commit `cdc5727` trocou só o texto). O Davi pediu para trocar também os nomes técnicos, sem derrubar o que está no ar. Pedido veio da sessão do Drop.
@@ -37,8 +37,10 @@ O app pessoal AProLife foi renomeado para Drop (o commit `cdc5727` trocou só o 
 - Teste com o token real: não deu para fazer aqui, porque exigia ler o `.env.local` do Drop e a permissão foi negada. A sessão do Drop trocou a URL e testou: cartão "Hoje" carregou as tarefas reais. Os logs do Supabase mostram `drop-hoje` respondendo 200. O token não apareceu no chat, em código nem no git.
 - Depois dessa confirmação, a pasta `supabase/functions/aprolife-hoje/` saiu do repositório.
 
+- O Davi apagou `aprolife-hoje` no painel do Supabase. Conferido: ela não aparece mais na lista de Edge Functions, e `drop-hoje` segue ativa.
+
 ### Próximo passo
-1. Davi apaga `aprolife-hoje` no painel do Supabase (Edge Functions → aprolife-hoje → Delete). Até lá ela continua respondendo, lendo a coluna nova.
+Nenhum nesta integração. O próximo item grande do projeto continua sendo a v6.0 (Teams).
 
 ---
 
