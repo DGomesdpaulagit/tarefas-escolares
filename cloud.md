@@ -12,12 +12,12 @@ Lido automaticamente no início de cada nova conversa.
 
 ---
 
-## ETAPA ATUAL: Etapa 21 - Integração com o AproLife (cartão "Hoje" de leitura ao vivo)
+## ETAPA ATUAL: Etapa 21 - Integração com o AproLife (hoje Drop) (cartão "Hoje" de leitura ao vivo)
 ## SESSÃO ATUAL: [Sessão 038] - Campo "entregue", deep link de edição e Edge Function pública aprolife-hoje ✅ CONCLUÍDA
 
 ---
 
-## [Etapa 21 / Sessão 038] - Integração com o AproLife: campo "entregue", deep link e leitura ao vivo
+## [Etapa 21 / Sessão 038] - Integração com o AproLife (hoje Drop): campo "entregue", deep link e leitura ao vivo
 **Data:** 2026-11-27
 **Branch:** `main`
 **Status:** ✅ Concluída

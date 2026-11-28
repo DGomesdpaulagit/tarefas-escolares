@@ -88,7 +88,7 @@ const es: Record<DicionarioChave, string> = {
   "config.abaNotificacoes": "Notificaciones",
   "config.abaResponsavel": "Responsable",
   "config.abaIntegracoes": "Integraciones",
-  "config.integracoesDescricao": "Enlace de solo lectura usado por otras apps personales (como AproLife) para mostrar tus tareas y exámenes en vivo, sin copiar nada.",
+  "config.integracoesDescricao": "Enlace de solo lectura usado por otras apps personales (como Drop) para mostrar tus tareas y exámenes en vivo, sin copiar nada.",
   "config.integracoesLinkLabel": "Enlace de lectura en vivo",
   "config.integracoesCopiar": "Copiar",
   "config.integracoesCopiado": "¡Copiado!",

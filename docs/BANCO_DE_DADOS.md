@@ -44,7 +44,7 @@ Dados do perfil estendido do usuário.
 | `theme` | TEXT | Tema (`dark`, `light`), default `dark` |
 | `school_year` | TEXT? | Ano/série escolar |
 | `onboarding_completed` | BOOLEAN | Se já passou pelo onboarding, default `false` |
-| `aprolife_access_token` | TEXT UNIQUE | Migration `014` — token de leitura ao vivo para o AproLife (outro app pessoal), gerado automaticamente por usuário. Autentica a Edge Function `aprolife-hoje` — não é uma sessão/JWT |
+| `aprolife_access_token` | TEXT UNIQUE | Migration `014` — token de leitura ao vivo para o Drop (antigo AProLife, outro app pessoal), gerado automaticamente por usuário. Autentica a Edge Function `aprolife-hoje` — não é uma sessão/JWT |
 | `created_at` / `updated_at` | TIMESTAMPTZ | Auto-gerenciados |
 
 ### `subjects`

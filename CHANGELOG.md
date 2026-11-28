@@ -8,6 +8,9 @@ Versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Alterado (2026-11-28) — AProLife passa a se chamar Drop
+- Texto da integração passa a dizer Drop (antigo AProLife); nomes técnicos mantidos (`aprolife-hoje`, `profiles.aprolife_access_token`, `idx_profiles_aprolife_token`, migration `014_aprolife_integration.sql`), pois estão no ar.
+
 ### Adicionado (Etapa 21 / Sessão 038 — 2026-11-27) — Integração com o AproLife (leitura ao vivo)
 Segundo app pessoal do usuário (AproLife) vai mostrar um cartão "Hoje" com tarefas/avaliações daqui, sem copiar dados. Decisões fechadas em conversa cruzada entre os dois Claudes, mediada pelo usuário.
 

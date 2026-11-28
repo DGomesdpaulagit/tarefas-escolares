@@ -86,7 +86,7 @@ const ptBR = {
   "config.abaNotificacoes": "Notificações",
   "config.abaResponsavel": "Responsável",
   "config.abaIntegracoes": "Integrações",
-  "config.integracoesDescricao": "Link de leitura somente-para-dados, usado por outros apps pessoais (como o AproLife) para mostrar suas tarefas e avaliações ao vivo, sem copiar nada.",
+  "config.integracoesDescricao": "Link de leitura somente-para-dados, usado por outros apps pessoais (como o Drop) para mostrar suas tarefas e avaliações ao vivo, sem copiar nada.",
   "config.integracoesLinkLabel": "Link de leitura ao vivo",
   "config.integracoesCopiar": "Copiar",
   "config.integracoesCopiado": "Copiado!",

@@ -88,7 +88,7 @@ const en: Record<DicionarioChave, string> = {
   "config.abaNotificacoes": "Notifications",
   "config.abaResponsavel": "Guardian",
   "config.abaIntegracoes": "Integrations",
-  "config.integracoesDescricao": "Read-only link used by other personal apps (like AproLife) to show your tasks and exams live, without copying anything.",
+  "config.integracoesDescricao": "Read-only link used by other personal apps (like Drop) to show your tasks and exams live, without copying anything.",
   "config.integracoesLinkLabel": "Live read-only link",
   "config.integracoesCopiar": "Copy",
   "config.integracoesCopiado": "Copied!",

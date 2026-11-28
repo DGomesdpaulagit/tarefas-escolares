@@ -782,7 +782,7 @@ function AbaAcademico({ userId }: { userId?: string }) {
 }
 
 // ============================================================
-// Aba: Integrações (leitura ao vivo por outros apps, ex: AproLife)
+// Aba: Integrações (leitura ao vivo por outros apps, ex: Drop)
 // ============================================================
 
 function AbaIntegracoes({ userId }: { userId?: string }) {

@@ -24,7 +24,7 @@ import TarefaForm from "@/components/TarefaForm";
 import AvaliacaoForm from "@/components/AvaliacaoForm";
 
 /**
- * Deep link de outros apps (ex: cartão "Hoje" do AproLife): abre direto o
+ * Deep link de outros apps (ex: cartão "Hoje" do Drop): abre direto o
  * modal de edição de uma tarefa/avaliação específica via
  * ?abrirTarefa=<id> ou ?abrirAvaliacao=<id> na URL. Limpa o parâmetro da URL
  * assim que processa, pra não reabrir sozinho num recarregamento.

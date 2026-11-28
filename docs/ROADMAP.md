@@ -1,6 +1,6 @@
 # Roadmap — Tarefas Escolares
 
-## Integração com o AproLife — ✅ IMPLEMENTADA (Sessão 038, 2026-11-27)
+## Integração com o AproLife (hoje Drop) — ✅ IMPLEMENTADA (Sessão 038, 2026-11-27)
 
 Segundo app pessoal do usuário (AproLife) mostra um cartão "Hoje" com tarefas/avaliações daqui, lendo ao vivo via Edge Function pública `aprolife-hoje` (token em `profiles.aprolife_access_token`, aba "Integrações" em Configurações). Entregue nesta sessão: campo `entregue_em` nas tarefas (independente de concluída), deep link `?abrirTarefa=<id>`/`?abrirAvaliacao=<id>` pra abrir direto no item. Decisões fechadas em conversa cruzada entre os dois Claudes (Tarefas Escolares + AproLife), mediada pelo usuário.
 

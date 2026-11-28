@@ -1,6 +1,6 @@
 # MEMORY.md — Tarefas Escolares
 > Fonte oficial de contexto do projeto. Atualizar após cada sessão de trabalho.
-> **Última atualização:** 2026-11-27 (Sessão 038 — integração com o AproLife: campo "entregue" nas tarefas, deep link de edição, Edge Function pública `aprolife-hoje` para leitura ao vivo. Ver seção 22 para o log completo e atualizado sessão a sessão.)
+> **Última atualização:** 2026-11-28 (o app pessoal AProLife passou a se chamar **Drop** — só o texto mudou; nomes técnicos como `aprolife-hoje` e `profiles.aprolife_access_token` ficam como estão, pois estão no ar). Antes: 2026-11-27 (Sessão 038 — integração com o AproLife: campo "entregue" nas tarefas, deep link de edição, Edge Function pública `aprolife-hoje` para leitura ao vivo. Ver seção 22 para o log completo e atualizado sessão a sessão.)
 >
 > ⚠️ **Nota sobre este documento (2026-09-16, revisão de documentação):** as seções 1, 9, 11, 12, 13, 19 e 21 abaixo descrevem o **estado do projeto por volta da Sessão 8–17 (v2.1.0 original)** e não foram atualizadas desde então — ficaram congeladas enquanto o projeto evoluiu (Mesada, i18n, v4.0, v5.0, Avaliações, PWA, planejamento v6.0). Preservadas como registro histórico, **não como estado atual**. Para o estado atual real, use: **seção 22** (log narrativo, sempre atualizado), `docs/ROADMAP.md`, `README.md` e `docs/BANCO_DE_DADOS.md`.
 
@@ -465,9 +465,9 @@ Criado `docs/CHECKLIST_PUBLICACAO.md` (Sessão 032, 2026-07-24) a pedido do usu�
 
 ### 🎯 PRÓXIMO PASSO: nenhum obrigatório — v6.0 (Teams) segue como próximo item grande, sem data
 
-Depois da Etapa 21 (integração AproLife, ver abaixo), o item grande ainda não iniciado continua sendo a **v6.0** (captura automática do Microsoft Teams) — ver seção logo abaixo, inalterada. Sem pendência bloqueante do lado do Tarefas Escolares hoje.
+Depois da Etapa 21 (integração com o Drop, antigo AProLife, ver abaixo), o item grande ainda não iniciado continua sendo a **v6.0** (captura automática do Microsoft Teams) — ver seção logo abaixo, inalterada. Sem pendência bloqueante do lado do Tarefas Escolares hoje.
 
-### ✅ Etapa 21 / Sessão 038 — Integração com o AproLife (leitura ao vivo) (2026-11-27)
+### ✅ Etapa 21 / Sessão 038 — Integração com o AproLife (hoje Drop) (leitura ao vivo) (2026-11-27)
 
 O usuário está construindo um segundo app pessoal (**AproLife**, catálogo de vida + assistente "Jarvis"), numa conversa separada com outro Claude. Mediou uma troca de mensagens entre os dois Claudes pra decidir como o AproLife mostraria tarefas/avaliações daqui **ao vivo, sem copiar dados**.
 
