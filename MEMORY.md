@@ -1,6 +1,6 @@
 # MEMORY.md — Tarefas Escolares
 > Fonte oficial de contexto do projeto. Atualizar após cada sessão de trabalho.
-> **Última atualização:** 2026-11-28 (o app pessoal AProLife passou a se chamar **Drop** — só o texto mudou; nomes técnicos como `aprolife-hoje` e `profiles.aprolife_access_token` ficam como estão, pois estão no ar). Antes: 2026-11-27 (Sessão 038 — integração com o AproLife: campo "entregue" nas tarefas, deep link de edição, Edge Function pública `aprolife-hoje` para leitura ao vivo. Ver seção 22 para o log completo e atualizado sessão a sessão.)
+> **Última atualização:** 2026-11-28 (Sessão 039 — nomes técnicos da integração trocados para **Drop**: Edge Function `drop-hoje`, coluna `profiles.drop_access_token`, índice `idx_profiles_drop_token`, migration `015`. A função antiga `aprolife-hoje` segue no ar só até o Drop trocar a URL). Antes: 2026-11-28 (o app pessoal AProLife passou a se chamar **Drop** — só o texto). Antes: 2026-11-27 (Sessão 038 — integração com o AproLife: campo "entregue" nas tarefas, deep link de edição, Edge Function pública `aprolife-hoje` para leitura ao vivo. Ver seção 22 para o log completo e atualizado sessão a sessão.)
 >
 > ⚠️ **Nota sobre este documento (2026-09-16, revisão de documentação):** as seções 1, 9, 11, 12, 13, 19 e 21 abaixo descrevem o **estado do projeto por volta da Sessão 8–17 (v2.1.0 original)** e não foram atualizadas desde então — ficaram congeladas enquanto o projeto evoluiu (Mesada, i18n, v4.0, v5.0, Avaliações, PWA, planejamento v6.0). Preservadas como registro histórico, **não como estado atual**. Para o estado atual real, use: **seção 22** (log narrativo, sempre atualizado), `docs/ROADMAP.md`, `README.md` e `docs/BANCO_DE_DADOS.md`.
 
@@ -467,6 +467,15 @@ Criado `docs/CHECKLIST_PUBLICACAO.md` (Sessão 032, 2026-07-24) a pedido do usu�
 
 Depois da Etapa 21 (integração com o Drop, antigo AProLife, ver abaixo), o item grande ainda não iniciado continua sendo a **v6.0** (captura automática do Microsoft Teams) — ver seção logo abaixo, inalterada. Sem pendência bloqueante do lado do Tarefas Escolares hoje.
 
+### ✅ Etapa 22 / Sessão 039 — Nomes técnicos da integração trocados para Drop (2026-11-28)
+
+O app pessoal AProLife virou **Drop**; o Davi pediu para trocar também os nomes técnicos, sem derrubar nada.
+- **Migration `015_rename_aprolife_to_drop.sql`** — `profiles.aprolife_access_token` → `drop_access_token` e `idx_profiles_aprolife_token` → `idx_profiles_drop_token` (RENAME: tokens preservados, 3 perfis, nenhum nulo). A `014` não foi tocada (histórico).
+- **Edge Function `drop-hoje`** (`verify_jwt=false`, mesmo código, coluna nova). Ordem usada: as duas funções foram publicadas antes com um código de transição (coluna nova, senão a velha), depois a migração, depois a versão final das duas lendo só a coluna nova.
+- **Cliente:** `types/index.ts` e `Configuracoes.tsx` (aba Integrações mostra `.../drop-hoje?token=`).
+- **Pendente:** a sessão do Drop troca a URL no `.env.local` de lá; depois o Davi **apaga `aprolife-hoje` no painel do Supabase** (não há ferramenta para apagar função) e a pasta `supabase/functions/aprolife-hoje/` sai do repo.
+- **Teste:** as duas funções respondem 404 a token inválido e 400 sem token. O teste com o token real foi bloqueado aqui (exigia ler o `.env.local` do Drop), então fica para a sessão do Drop confirmar ao trocar a URL.
+
 ### ✅ Etapa 21 / Sessão 038 — Integração com o AproLife (hoje Drop) (leitura ao vivo) (2026-11-27)
 
 O usuário está construindo um segundo app pessoal (**AproLife**, catálogo de vida + assistente "Jarvis"), numa conversa separada com outro Claude. Mediou uma troca de mensagens entre os dois Claudes pra decidir como o AproLife mostraria tarefas/avaliações daqui **ao vivo, sem copiar dados**.
@@ -474,7 +483,7 @@ O usuário está construindo um segundo app pessoal (**AproLife**, catálogo de 
 **Implementado:**
 - **`tasks.entregue_em`** (migration `014`, nullable) — campo "entregue", independente de "concluída" (ex: tarefa de caderno concluída em casa mas só entregue na próxima aula). Botão próprio no `TarefaForm`, `alternarEntrega()` em `TarefasContext`, badge azul no `TarefaCard`.
 - **Deep link de edição** — `?abrirTarefa=<id>` / `?abrirAvaliacao=<id>` na URL abre o modal de edição direto ao carregar (`DeepLinkHandler` em `Home.tsx`), inclusive pra quem ainda não logou (a URL sobrevive ao fluxo Welcome → Login → Home).
-- **Edge Function pública `aprolife-hoje`** — mesmo padrão de segurança do `guardian-dashboard` (v4.1): autenticação por token longo/aleatório (`profiles.aprolife_access_token`, migration `014`), não sessão/JWT. Devolve disciplinas, tarefas (exceto "concluída E entregue") e avaliações. **Testado de ponta a ponta** com token real (dados corretos) e token inválido (404).
+- **Edge Function pública `aprolife-hoje`** (hoje `drop-hoje`, Sessão 039) — mesmo padrão de segurança do `guardian-dashboard` (v4.1): autenticação por token longo/aleatório (`profiles.aprolife_access_token`, hoje `drop_access_token`, migrations `014`/`015`), não sessão/JWT. Devolve disciplinas, tarefas (exceto "concluída E entregue") e avaliações. **Testado de ponta a ponta** com token real (dados corretos) e token inválido (404).
 - **Aba "Integrações" em Configurações** — copia o link de leitura, mesmo padrão visual do link do painel do responsável.
 
 **Decisões vieram prontas do usuário** (mediando as duas conversas): provas em grupo separado/violeta/bandeira no cartão do AproLife (replica o padrão já usado na Agenda daqui); cores de disciplina reaproveitadas de `subjects.color`; formato do deep link definido pelo usuário.

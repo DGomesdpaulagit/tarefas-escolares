@@ -99,7 +99,7 @@ Instância singleton do cliente Supabase (`@supabase/supabase-js`), usando as va
 | `guardian-verify-code` | chamada do app | Valida o código e executa a operação em `guardians` |
 | `guardian-unsubscribe` | link público do e-mail | API do descadastro (sem auth) — a UI mora em `Descadastrar.tsx`, não na função (ver nota abaixo) |
 | `guardian-dashboard` | chamada pública (token) | v4.1 — devolve tarefas completas, métricas agregadas e mesada para o painel do responsável; autenticação é o próprio `access_token`, não uma conta |
-| `aprolife-hoje` | chamada pública (token) | Leitura ao vivo para o cartão "Hoje" do Drop (antigo AProLife, outro app pessoal do usuário) — disciplinas, tarefas e avaliações; autenticação é `profiles.aprolife_access_token`, mesmo padrão do `guardian-dashboard` |
+| `drop-hoje` | chamada pública (token) | Leitura ao vivo para o cartão "Hoje" do Drop (antigo AProLife, outro app pessoal do usuário) — disciplinas, tarefas e avaliações; autenticação é `profiles.drop_access_token`, mesmo padrão do `guardian-dashboard`. Renomeada em 2026-11-28 (Sessão 039); a função antiga `aprolife-hoje` (mesmo código, já lendo a coluna nova) segue no ar só até o Drop trocar a URL; depois é apagada no painel do Supabase |
 | `analisar-imagem-tarefas` | chamada do app | Baixa a foto do Storage, chama o Gemini, devolve tarefas candidatas |
 | `analisar-audio-tarefas` | chamada do app | Idem, para áudio |
 

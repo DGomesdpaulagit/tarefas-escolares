@@ -2,7 +2,7 @@
 
 ## Integração com o AproLife (hoje Drop) — ✅ IMPLEMENTADA (Sessão 038, 2026-11-27)
 
-Segundo app pessoal do usuário (AproLife) mostra um cartão "Hoje" com tarefas/avaliações daqui, lendo ao vivo via Edge Function pública `aprolife-hoje` (token em `profiles.aprolife_access_token`, aba "Integrações" em Configurações). Entregue nesta sessão: campo `entregue_em` nas tarefas (independente de concluída), deep link `?abrirTarefa=<id>`/`?abrirAvaliacao=<id>` pra abrir direto no item. Decisões fechadas em conversa cruzada entre os dois Claudes (Tarefas Escolares + AproLife), mediada pelo usuário.
+Segundo app pessoal do usuário (AproLife) mostra um cartão "Hoje" com tarefas/avaliações daqui, lendo ao vivo via Edge Function pública `drop-hoje` (token em `profiles.drop_access_token`, aba "Integrações" em Configurações; nomes técnicos trocados de `aprolife` para `drop` na Sessão 039, 2026-11-28, migration `015`). Entregue nesta sessão: campo `entregue_em` nas tarefas (independente de concluída), deep link `?abrirTarefa=<id>`/`?abrirAvaliacao=<id>` pra abrir direto no item. Decisões fechadas em conversa cruzada entre os dois Claudes (Tarefas Escolares + AproLife), mediada pelo usuário.
 
 ## v6.0 — Captura de atividades do Teams — 📋 planejada, não implementada (Sessão 037-cont., 2026-08-14)
 

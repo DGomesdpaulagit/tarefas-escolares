@@ -12,8 +12,33 @@ Lido automaticamente no início de cada nova conversa.
 
 ---
 
-## ETAPA ATUAL: Etapa 21 - Integração com o AproLife (hoje Drop) (cartão "Hoje" de leitura ao vivo)
-## SESSÃO ATUAL: [Sessão 038] - Campo "entregue", deep link de edição e Edge Function pública aprolife-hoje ✅ CONCLUÍDA
+## ETAPA ATUAL: Etapa 22 - Nomes técnicos da integração trocados para Drop
+## SESSÃO ATUAL: [Sessão 039] - drop-hoje + drop_access_token (migration 015) ✅ CONCLUÍDA
+
+---
+
+## [Etapa 22 / Sessão 039] - Nomes técnicos da integração trocados de AProLife para Drop
+**Data:** 2026-11-28
+**Branch:** `main`
+**Status:** ✅ Concluída (falta só apagar a função antiga depois que o Drop trocar a URL)
+
+### O que foi pedido
+O app pessoal AProLife foi renomeado para Drop (o commit `cdc5727` trocou só o texto). O Davi pediu para trocar também os nomes técnicos, sem derrubar o que está no ar. Pedido veio da sessão do Drop.
+
+### O que foi feito
+1. **Migration `015_rename_aprolife_to_drop.sql`** — `profiles.aprolife_access_token` → `drop_access_token`, `idx_profiles_aprolife_token` → `idx_profiles_drop_token`. RENAME preserva os tokens (3 perfis, nenhum nulo). A `014` ficou intocada, é histórico.
+2. **Edge Function `drop-hoje`** (`supabase/functions/drop-hoje/`, `verify_jwt=false`), mesmo código, lendo a coluna nova.
+3. **Cliente** — `client/src/types/index.ts` (campo) e `client/src/pages/Configuracoes.tsx` (token + URL `.../drop-hoje?token=`).
+4. **Ordem sem queda** (mostrada ao Davi e aprovada antes de mexer no banco): `drop-hoje` e `aprolife-hoje` publicadas com código de transição (coluna nova, senão a velha) → migração → push do front → versão final das duas lendo só a coluna nova. A única janela foi a aba Integrações do app no ar sem mostrar o link entre a migração e o fim do deploy da Vercel (só na tela).
+
+### Verificação feita
+- `npx tsc --noEmit` e `npm run build` — 0 erros
+- `drop-hoje` e `aprolife-hoje`: 404 com token inválido, 400 sem token
+- Teste com o token real **não feito aqui**: exigia ler o `.env.local` do Drop e a permissão foi negada. O token não apareceu no chat, em código nem no git. A sessão do Drop confirma ao trocar a URL.
+
+### Próximo passo
+1. Sessão do Drop troca a URL no `.env.local` de lá para `drop-hoje` e confirma que o cartão "Hoje" carrega.
+2. Davi apaga `aprolife-hoje` no painel do Supabase (Edge Functions → aprolife-hoje → Delete) e a pasta `supabase/functions/aprolife-hoje/` sai do repo.
 
 ---
 

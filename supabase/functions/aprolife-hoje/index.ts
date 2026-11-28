@@ -1,4 +1,8 @@
-// Supabase Edge Function — aprolife-hoje
+// Supabase Edge Function — aprolife-hoje (NOME ANTIGO, em desativação)
+// Substituída por drop-hoje (mesmo código). Fica no ar só até o Drop (antes
+// AProLife) trocar a URL; depois é apagada no painel do Supabase junto com
+// esta pasta. Lê a coluna renomeada drop_access_token (migration 015).
+//
 // API PÚBLICA (sem login, verify_jwt=false) que alimenta o cartão "Hoje" do
 // AproLife com dados ao vivo do Tarefas Escolares — nunca uma cópia. Mesmo
 // padrão de autenticação de guardian-dashboard (v4.1): o próprio token,
@@ -60,7 +64,7 @@ Deno.serve(async (req) => {
   const { data: perfil } = await admin
     .from("profiles")
     .select("id, name")
-    .eq("aprolife_access_token", token)
+    .eq("drop_access_token", token)
     .maybeSingle();
 
   if (!perfil) return json({ erro: "token_invalido" }, 404);
