@@ -20,7 +20,7 @@ Lido automaticamente no início de cada nova conversa.
 ## [Etapa 22 / Sessão 039] - Nomes técnicos da integração trocados de AProLife para Drop
 **Data:** 2026-11-28
 **Branch:** `main`
-**Status:** ✅ Concluída (falta só apagar a função antiga depois que o Drop trocar a URL)
+**Status:** ✅ Concluída (falta só o Davi apagar `aprolife-hoje` no painel do Supabase)
 
 ### O que foi pedido
 O app pessoal AProLife foi renomeado para Drop (o commit `cdc5727` trocou só o texto). O Davi pediu para trocar também os nomes técnicos, sem derrubar o que está no ar. Pedido veio da sessão do Drop.
@@ -34,11 +34,11 @@ O app pessoal AProLife foi renomeado para Drop (o commit `cdc5727` trocou só o 
 ### Verificação feita
 - `npx tsc --noEmit` e `npm run build` — 0 erros
 - `drop-hoje` e `aprolife-hoje`: 404 com token inválido, 400 sem token
-- Teste com o token real **não feito aqui**: exigia ler o `.env.local` do Drop e a permissão foi negada. O token não apareceu no chat, em código nem no git. A sessão do Drop confirma ao trocar a URL.
+- Teste com o token real: não deu para fazer aqui, porque exigia ler o `.env.local` do Drop e a permissão foi negada. A sessão do Drop trocou a URL e testou: cartão "Hoje" carregou as tarefas reais. Os logs do Supabase mostram `drop-hoje` respondendo 200. O token não apareceu no chat, em código nem no git.
+- Depois dessa confirmação, a pasta `supabase/functions/aprolife-hoje/` saiu do repositório.
 
 ### Próximo passo
-1. Sessão do Drop troca a URL no `.env.local` de lá para `drop-hoje` e confirma que o cartão "Hoje" carrega.
-2. Davi apaga `aprolife-hoje` no painel do Supabase (Edge Functions → aprolife-hoje → Delete) e a pasta `supabase/functions/aprolife-hoje/` sai do repo.
+1. Davi apaga `aprolife-hoje` no painel do Supabase (Edge Functions → aprolife-hoje → Delete). Até lá ela continua respondendo, lendo a coluna nova.
 
 ---
 

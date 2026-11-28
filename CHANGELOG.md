@@ -12,6 +12,7 @@ Versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Migration `015_rename_aprolife_to_drop.sql`: `profiles.aprolife_access_token` → `drop_access_token`, `idx_profiles_aprolife_token` → `idx_profiles_drop_token` (tokens preservados; `014` intocada).
 - Nova Edge Function `drop-hoje` (`verify_jwt=false`), mesmo código, lendo a coluna nova. `aprolife-hoje` continua no ar (já lendo a coluna nova) só até o Drop trocar a URL.
 - Configurações → Integrações passa a mostrar o link `.../drop-hoje?token=`.
+- Removida do repositório a pasta `supabase/functions/aprolife-hoje/`, depois que o Drop confirmou que usa `drop-hoje`. A função ainda precisa ser apagada no painel do Supabase.
 
 ### Alterado (2026-11-28) — AProLife passa a se chamar Drop
 - Texto da integração passa a dizer Drop (antigo AProLife); nomes técnicos mantidos (`aprolife-hoje`, `profiles.aprolife_access_token`, `idx_profiles_aprolife_token`, migration `014_aprolife_integration.sql`), pois estão no ar.
